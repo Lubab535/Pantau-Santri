@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Item;
-use App\Models\Notification as UserNotification;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +11,8 @@ use Illuminate\Validation\ValidationException;
 
 class TransactionService
 {
+    public function __construct(private NotificationService $notificationService) {}
+
     /**
      * @param  array{item_id: int, reason: string, leave_date: string, return_date: string}  $data
      */
@@ -44,20 +45,13 @@ class TransactionService
                 ['witness_role' => 'satpam', 'decision' => 'menunggu'],
             ]);
 
-            $activeRecipients = User::query()
-                ->whereIn('role', ['admin', 'satpam'])
-                ->where('is_active', true)
-                ->get(['id']);
-
-            foreach ($activeRecipients as $recipient) {
-                UserNotification::query()->create([
-                    'user_id' => $recipient->id,
-                    'item_id' => $item->id,
-                    'type' => 'izin',
-                    'title' => 'Permohonan izin baru',
-                    'message' => "Permohonan izin {$transaction->permission_number} diajukan untuk {$item->name}.",
-                ]);
-            }
+            $this->notificationService->notifyActiveRoles(
+                ['admin', 'satpam'],
+                $item,
+                'izin',
+                'Permohonan izin baru',
+                "Permohonan izin {$transaction->permission_number} diajukan untuk {$item->name}.",
+            );
 
             return $transaction->refresh()->load(['item', 'requestedBy', 'details.witness']);
         }, attempts: 3);

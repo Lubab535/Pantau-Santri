@@ -6,7 +6,6 @@ use App\Exceptions\InvalidQrCodeException;
 use App\Models\Attendance;
 use App\Models\Category;
 use App\Models\Item;
-use App\Models\Notification as UserNotification;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -14,6 +13,8 @@ use LogicException;
 
 class AttendanceService
 {
+    public function __construct(private NotificationService $notificationService) {}
+
     public function scan(User $scanner, string $qrCode): Attendance
     {
         return DB::transaction(function () use ($scanner, $qrCode): Attendance {
@@ -82,15 +83,12 @@ class AttendanceService
                 'late_minutes' => $lateMinutes,
             ]);
 
-            if ($item->wali_id !== null) {
-                UserNotification::query()->create([
-                    'user_id' => $item->wali_id,
-                    'item_id' => $item->id,
-                    'type' => 'status_keberadaan',
-                    'title' => 'Perubahan status santri',
-                    'message' => "{$item->name} tercatat {$direction} dan berstatus {$item->statusCategory()->value('name')}.",
-                ]);
-            }
+            $this->notificationService->notifyWali(
+                $item,
+                'status_keberadaan',
+                'Perubahan status santri',
+                "{$item->name} tercatat {$direction} dan berstatus {$item->statusCategory()->value('name')}.",
+            );
 
             return $attendance;
         }, attempts: 3);
