@@ -44,7 +44,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             $status = match (true) {
                 $exception instanceof AuthenticationException => 401,
-                $exception instanceof AuthorizationException => 403,
+                $exception instanceof AuthorizationException => $exception->status() ?? 403,
                 $exception instanceof ModelNotFoundException => 404,
                 $exception instanceof HttpExceptionInterface => $exception->getStatusCode(),
                 default => 500,

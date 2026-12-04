@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 #[Fillable([
     'nis',
@@ -31,6 +32,17 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Item extends Model
 {
     use HasFactory, SoftDeletes;
+
+    protected static function booted(): void
+    {
+        static::creating(function (Item $item): void {
+            do {
+                $qrCode = 'PS-'.Str::random(61);
+            } while (static::withTrashed()->where('qr_code', $qrCode)->exists());
+
+            $item->qr_code = $qrCode;
+        });
+    }
 
     protected function casts(): array
     {

@@ -2,8 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\Category;
+use App\Models\Item;
+use App\Policies\CategoryPolicy;
+use App\Policies\ItemPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -23,6 +28,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::policy(Category::class, CategoryPolicy::class);
+        Gate::policy(Item::class, ItemPolicy::class);
+
         RateLimiter::for('login', function (Request $request): Limit {
             $inputEmail = $request->input('email');
             $email = is_string($inputEmail) ? Str::lower($inputEmail) : '';
