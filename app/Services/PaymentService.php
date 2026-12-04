@@ -95,6 +95,28 @@ class PaymentService
         }, attempts: 3);
     }
 
+    public function markOverdueForItem(Item $item): int
+    {
+        return DB::transaction(function () use ($item): int {
+            $lockedItem = Item::query()
+                ->whereKey($item->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $updatedPayments = $lockedItem->payments()
+                ->where('status', 'belum_bayar')
+                ->where('due_date', '<', today()->toDateString())
+                ->update([
+                    'status' => 'terlambat',
+                    'updated_at' => now(),
+                ]);
+
+            $this->updateTunggakanCategory($lockedItem);
+
+            return $updatedPayments;
+        }, attempts: 3);
+    }
+
     private function updateTunggakanCategory(Item $item): void
     {
         $hasOverduePayment = $item->payments()
@@ -102,7 +124,7 @@ class PaymentService
                 $query->where('status', 'terlambat')
                     ->orWhere(function (Builder $query): void {
                         $query->where('status', 'belum_bayar')
-                            ->whereDate('due_date', '<', today());
+                            ->where('due_date', '<', today()->toDateString());
                     });
             })
             ->exists();

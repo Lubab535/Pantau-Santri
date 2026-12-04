@@ -64,6 +64,9 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::patch('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
     Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
 
-    Route::apiResource('categories', CategoryController::class);
-    Route::apiResource('items', ItemController::class);
+    Route::apiResource('categories', CategoryController::class)->except(['update']);
+    Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+
+    Route::apiResource('items', ItemController::class)->except(['update']);
+    Route::put('/items/{item}', [ItemController::class, 'update'])->name('items.update');
 });

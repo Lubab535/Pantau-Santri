@@ -10,4 +10,5 @@ return [
         'baik' => 75,
         'cukup' => 60,
     ],
+    'payment_reminder_days' => env('PANTAU_PAYMENT_REMINDER_DAYS', 3),
 ];
