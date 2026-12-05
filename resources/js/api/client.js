@@ -43,33 +43,38 @@ export function getSavedUser() {
 }
 
 export async function request(path, options = {}) {
-    const headers = new Headers(options.headers ?? {});
-    headers.set('Accept', 'application/json');
+    const { responseType = 'json', ...requestOptions } = options;
+    const headers = new Headers(requestOptions.headers ?? {});
+    headers.set('Accept', responseType === 'blob' ? 'application/pdf, application/json' : 'application/json');
 
     const token = getToken();
     if (token) {
         headers.set('Authorization', `Bearer ${token}`);
     }
 
-    const isFormData = options.body instanceof FormData;
-    if (options.body && !isFormData && !headers.has('Content-Type')) {
+    const isFormData = requestOptions.body instanceof FormData;
+    if (requestOptions.body && !isFormData && !headers.has('Content-Type')) {
         headers.set('Content-Type', 'application/json');
     }
 
     const response = await fetch(`${API_BASE_URL}${path}`, {
-        ...options,
+        ...requestOptions,
         headers,
-        body: options.body && !isFormData && typeof options.body !== 'string'
-            ? JSON.stringify(options.body)
-            : options.body,
+        body: requestOptions.body && !isFormData && typeof requestOptions.body !== 'string'
+            ? JSON.stringify(requestOptions.body)
+            : requestOptions.body,
     });
 
     let payload = null;
     if (response.status !== 204) {
-        try {
-            payload = await response.json();
-        } catch {
-            throw new ApiError('Server mengirim respons yang tidak dapat dibaca.', response.status);
+        if (responseType === 'blob' && response.ok) {
+            payload = await response.blob();
+        } else {
+            try {
+                payload = await response.json();
+            } catch {
+                throw new ApiError('Server mengirim respons yang tidak dapat dibaca.', response.status);
+            }
         }
     }
 

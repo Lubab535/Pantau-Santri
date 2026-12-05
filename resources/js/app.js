@@ -7,6 +7,17 @@ import { initializeAdminDashboard } from './pages/admin/dashboard.js';
 import { initializeSatpamDashboard } from './pages/satpam/dashboard.js';
 import { initializeGuruDashboard } from './pages/guru/dashboard.js';
 import { initializeWaliDashboard } from './pages/wali/dashboard.js';
+import { initializeSatpamScanPage } from './pages/satpam/scan.js';
+import { initializeSatpamStudentCheckPage } from './pages/satpam/cek-santri.js';
+import { initializeSatpamAttendancePage } from './pages/satpam/absensi.js';
+import { initializeSatpamTransactionListPage } from './pages/satpam/izin/index.js';
+import { initializeSatpamTransactionPage } from './pages/satpam/izin/show.js';
+import { initializeWaliChildPage } from './pages/wali/anak/show.js';
+import { initializeWaliTransactionListPage } from './pages/wali/izin/index.js';
+import { initializeWaliTransactionCreatePage } from './pages/wali/izin/create.js';
+import { initializeWaliTransactionPage } from './pages/wali/izin/show.js';
+import { initializeWaliPaymentPage } from './pages/wali/tagihan/index.js';
+import { initializeWaliGradePage } from './pages/wali/nilai/index.js';
 import { showToast } from './components/toast.js';
 
 window.Alpine = Alpine;
@@ -27,6 +38,20 @@ const authPages = {
     'auth.register': initializeRegisterPage,
 };
 
+const rolePages = {
+    'satpam.scan.index': initializeSatpamScanPage,
+    'satpam.cek-santri.index': initializeSatpamStudentCheckPage,
+    'satpam.absensi.index': initializeSatpamAttendancePage,
+    'satpam.izin.index': initializeSatpamTransactionListPage,
+    'satpam.izin.show': initializeSatpamTransactionPage,
+    'wali.anak.show': initializeWaliChildPage,
+    'wali.izin.index': initializeWaliTransactionListPage,
+    'wali.izin.create': initializeWaliTransactionCreatePage,
+    'wali.izin.show': initializeWaliTransactionPage,
+    'wali.tagihan.index': initializeWaliPaymentPage,
+    'wali.nilai.index': initializeWaliGradePage,
+};
+
 if (authPages[page]) {
     authPages[page]();
 } else if (!page?.startsWith('errors.')) {
@@ -41,6 +66,10 @@ if (authPages[page]) {
 
                 if (Object.hasOwn(roleDashboards, data.user.role) && page === `dashboard.${data.user.role}`) {
                     roleDashboards[data.user.role]();
+                }
+
+                if (rolePages[page]) {
+                    rolePages[page]();
                 }
             })
             .catch((error) => {

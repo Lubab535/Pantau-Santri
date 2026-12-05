@@ -40,13 +40,62 @@ class FrontendPagesTest extends TestCase
         }
     }
 
-    public function test_role_page_routes_render_their_stub_views(): void
+    public function test_role_page_routes_render_their_views(): void
     {
         $this->get('/admin/santri')->assertOk()->assertSee('Data Santri');
         $this->get('/satpam/scan')->assertOk()->assertSee('Pindai QR Santri');
         $this->get('/guru/nilai')->assertOk()->assertSee('Nilai Santri');
         $this->get('/wali/izin')->assertOk()->assertSee('Ajukan Izin');
         $this->get('/notifikasi')->assertOk()->assertSee('Notifikasi');
+    }
+
+    public function test_satpam_pages_render_camera_search_attendance_and_witness_controls(): void
+    {
+        $this->get('/satpam/scan')
+            ->assertOk()
+            ->assertSee('id="qr-reader"', false)
+            ->assertSee('data-camera-start', false)
+            ->assertSee('data-qr-form', false);
+
+        $this->get('/satpam/cek-santri')
+            ->assertOk()
+            ->assertSee('data-student-search', false);
+
+        $this->get('/satpam/absensi')
+            ->assertOk()
+            ->assertSee('data-attendance-filters', false)
+            ->assertSee('data-attendances-body', false);
+
+        $this->get('/satpam/izin/1')
+            ->assertOk()
+            ->assertSee('data-approve-transaction', false)
+            ->assertSee('data-reject-form', false);
+    }
+
+    public function test_wali_pages_render_child_permission_payment_and_grade_controls(): void
+    {
+        $this->get('/wali/anak')
+            ->assertOk()
+            ->assertSee('data-children-list', false);
+
+        $this->get('/wali/izin/create')
+            ->assertOk()
+            ->assertSee('data-create-transaction', false)
+            ->assertSee('name="leave_date"', false)
+            ->assertSee('name="return_date"', false);
+
+        $this->get('/wali/izin/1')
+            ->assertOk()
+            ->assertSee('data-download-document', false)
+            ->assertSee('data-cancel-transaction', false);
+
+        $this->get('/wali/tagihan')
+            ->assertOk()
+            ->assertSee('data-payment-filters', false);
+
+        $this->get('/wali/nilai')
+            ->assertOk()
+            ->assertSee('data-grade-filters', false);
     }
 
     public function test_error_pages_render_without_the_authenticated_app_shell(): void
