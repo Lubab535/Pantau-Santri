@@ -18,6 +18,21 @@ import { initializeWaliTransactionCreatePage } from './pages/wali/izin/create.js
 import { initializeWaliTransactionPage } from './pages/wali/izin/show.js';
 import { initializeWaliPaymentPage } from './pages/wali/tagihan/index.js';
 import { initializeWaliGradePage } from './pages/wali/nilai/index.js';
+import { initializeAdminUsersPage } from './pages/admin/pengguna/index.js';
+import { initializeAdminCategoriesPage } from './pages/admin/kategori/index.js';
+import { initializeAdminStudentListPage } from './pages/admin/santri/index.js';
+import { initializeAdminStudentFormPage } from './pages/admin/santri/form.js';
+import { initializeAdminGradePage } from './pages/admin/nilai/index.js';
+import { initializeAdminPaymentListPage } from './pages/admin/tagihan/index.js';
+import { initializeAdminPaymentFormPage } from './pages/admin/tagihan/form.js';
+import { initializeAdminTransactionListPage } from './pages/admin/izin/index.js';
+import { initializeAdminTransactionPage } from './pages/admin/izin/show.js';
+import { initializeGuruStudentListPage } from './pages/guru/santri/index.js';
+import { initializeGuruGradeListPage } from './pages/guru/nilai/index.js';
+import { initializeGuruGradeFormPage } from './pages/guru/nilai/form.js';
+import { initializeNotificationsPage } from './pages/shared/notifikasi/index.js';
+import { initializeSharedStudentHistoryPage } from './pages/shared/riwayat/santri.js';
+import { initializeSharedStudentDetailPage } from './pages/shared/santri/detail.js';
 import { showToast } from './components/toast.js';
 
 window.Alpine = Alpine;
@@ -50,6 +65,22 @@ const rolePages = {
     'wali.izin.show': initializeWaliTransactionPage,
     'wali.tagihan.index': initializeWaliPaymentPage,
     'wali.nilai.index': initializeWaliGradePage,
+    'admin.pengguna.index': initializeAdminUsersPage,
+    'admin.kategori.index': initializeAdminCategoriesPage,
+    'admin.santri.index': initializeAdminStudentListPage,
+    'admin.santri.create': initializeAdminStudentFormPage,
+    'admin.santri.edit': initializeAdminStudentFormPage,
+    'admin.nilai.index': initializeAdminGradePage,
+    'admin.tagihan.index': initializeAdminPaymentListPage,
+    'admin.tagihan.form': initializeAdminPaymentFormPage,
+    'admin.izin.index': initializeAdminTransactionListPage,
+    'admin.izin.show': initializeAdminTransactionPage,
+    'guru.santri.index': initializeGuruStudentListPage,
+    'guru.nilai.index': initializeGuruGradeListPage,
+    'guru.nilai.form': initializeGuruGradeFormPage,
+    'shared.notifikasi.index': initializeNotificationsPage,
+    'shared.riwayat.santri': initializeSharedStudentHistoryPage,
+    'shared.santri.detail': initializeSharedStudentDetailPage,
 };
 
 if (authPages[page]) {

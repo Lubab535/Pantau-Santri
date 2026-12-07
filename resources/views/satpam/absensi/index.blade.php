@@ -21,10 +21,8 @@
             </form>
         </x-ui.card>
         <x-ui.card>
-            <x-ui.table :headers="['Waktu', 'Santri', 'NIS', 'Arah', 'Status', 'Petugas', 'Nomor izin']">
-                <tbody class="divide-y divide-slate-100 bg-white" data-attendances-body>
+            <x-ui.table :headers="['Waktu', 'Santri', 'NIS', 'Arah', 'Status', 'Petugas', 'Nomor izin']" body="attendances">
                     <tr><td class="px-4 py-8 text-center text-sm text-slate-500" colspan="7">Memuat absensi…</td></tr>
-                </tbody>
             </x-ui.table>
             <nav class="mt-4 flex items-center justify-between gap-3" data-pagination aria-label="Halaman absensi">
                 <button type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-sm disabled:opacity-50" data-page-prev disabled>Sebelumnya</button>

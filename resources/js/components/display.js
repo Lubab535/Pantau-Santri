@@ -2,15 +2,33 @@ const statusColors = {
     'Di Dalam': 'border-emerald-200 bg-emerald-50 text-emerald-800',
     Izin: 'border-amber-200 bg-amber-50 text-amber-800',
     'Di Luar': 'border-rose-200 bg-rose-50 text-rose-800',
+    Aktif: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    'Menunggu aktivasi': 'border-amber-200 bg-amber-50 text-amber-800',
     lunas: 'border-emerald-200 bg-emerald-50 text-emerald-800',
     disetujui: 'border-emerald-200 bg-emerald-50 text-emerald-800',
     setuju: 'border-emerald-200 bg-emerald-50 text-emerald-800',
+    selesai: 'border-emerald-200 bg-emerald-50 text-emerald-800',
     terlambat: 'border-rose-200 bg-rose-50 text-rose-800',
     ditolak: 'border-rose-200 bg-rose-50 text-rose-800',
     tolak: 'border-rose-200 bg-rose-50 text-rose-800',
     belum_bayar: 'border-amber-200 bg-amber-50 text-amber-800',
     diajukan: 'border-amber-200 bg-amber-50 text-amber-800',
     menunggu: 'border-amber-200 bg-amber-50 text-amber-800',
+    berlangsung: 'border-amber-200 bg-amber-50 text-amber-800',
+};
+
+const statusLabels = {
+    belum_bayar: 'Belum dibayar',
+    diajukan: 'Diajukan',
+    disetujui: 'Disetujui',
+    ditolak: 'Ditolak',
+    dibatalkan: 'Dibatalkan',
+    berlangsung: 'Berlangsung',
+    terlambat: 'Terlambat',
+    selesai: 'Selesai',
+    menunggu: 'Menunggu',
+    setuju: 'Setuju',
+    tolak: 'Tolak',
 };
 
 export function createElement(tagName, text = '', className = '') {
@@ -24,7 +42,7 @@ export function createElement(tagName, text = '', className = '') {
 export function createStatusBadge(status) {
     return createElement(
         'span',
-        status ?? '—',
+        statusLabels[status] ?? status ?? '—',
         `inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${statusColors[status] ?? 'border-slate-200 bg-slate-50 text-slate-700'}`,
     );
 }

@@ -77,7 +77,8 @@ export function initializeWaliTransactionListPage() {
             const actions = document.createElement('td');
             actions.className = 'px-4 py-3';
             const link = createElement('a', 'Detail', 'font-medium text-emerald-800 hover:underline');
-            link.href = tbody.dataset.detailUrl.replace('__ID__', encodeURIComponent(transaction.id));
+            const detailUrl = tbody.closest('table').dataset.detailUrl;
+            link.href = detailUrl.replace('__ID__', encodeURIComponent(transaction.id));
             actions.append(link);
             if (transaction.status === 'diajukan') {
                 const cancel = createElement('button', 'Batalkan', 'ml-3 font-medium text-rose-700 hover:underline');

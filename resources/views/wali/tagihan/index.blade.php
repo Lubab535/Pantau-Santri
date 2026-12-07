@@ -23,10 +23,8 @@
             </form>
         </x-ui.card>
         <x-ui.card>
-            <x-ui.table :headers="['Tagihan', 'Anak', 'Jumlah', 'Jatuh tempo', 'Status', 'Dibayar pada']">
-                <tbody class="divide-y divide-slate-100 bg-white" data-payments-body>
+            <x-ui.table :headers="['Tagihan', 'Anak', 'Jumlah', 'Jatuh tempo', 'Status', 'Dibayar pada']" body="payments">
                     <tr><td class="px-4 py-8 text-center text-sm text-slate-500" colspan="6">Memuat tagihan…</td></tr>
-                </tbody>
             </x-ui.table>
             <nav class="mt-4 flex items-center justify-between gap-3" data-pagination aria-label="Halaman tagihan">
                 <button type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-sm disabled:opacity-50" data-page-prev disabled>Sebelumnya</button>

@@ -25,14 +25,12 @@
             </form>
         </x-ui.card>
         <x-ui.card>
-            <x-ui.table :headers="['Nomor izin', 'Anak', 'Waktu keluar', 'Waktu kembali', 'Status', 'Keputusan saksi', 'Aksi']">
-                <tbody
-                    class="divide-y divide-slate-100 bg-white"
-                    data-transactions-body
-                    data-detail-url="{{ route('wali.transactions.show', ['id' => '__ID__']) }}"
-                >
+            <x-ui.table
+                :headers="['Nomor izin', 'Anak', 'Waktu keluar', 'Waktu kembali', 'Status', 'Keputusan saksi', 'Aksi']"
+                body="transactions"
+                data-detail-url="{{ route('wali.transactions.show', ['id' => '__ID__']) }}"
+            >
                     <tr><td class="px-4 py-8 text-center text-sm text-slate-500" colspan="7">Memuat permohonan izin…</td></tr>
-                </tbody>
             </x-ui.table>
             <nav class="mt-4 flex items-center justify-between gap-3" data-pagination aria-label="Halaman izin">
                 <button type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-sm disabled:opacity-50" data-page-prev disabled>Sebelumnya</button>

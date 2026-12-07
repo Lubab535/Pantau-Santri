@@ -98,6 +98,73 @@ class FrontendPagesTest extends TestCase
             ->assertSee('data-grade-filters', false);
     }
 
+    public function test_admin_pages_render_management_controls(): void
+    {
+        $this->get('/admin/pengguna')
+            ->assertOk()
+            ->assertSee('data-user-filters', false)
+            ->assertSee('data-users-body', false);
+
+        $this->get('/admin/kategori')
+            ->assertOk()
+            ->assertSee('data-category-filters', false)
+            ->assertSee('data-categories-body', false);
+
+        $this->get('/admin/santri')
+            ->assertOk()
+            ->assertSee('data-student-filters', false)
+            ->assertSee('data-students-body', false);
+        $this->get('/admin/santri/create')->assertOk()->assertSee('data-student-form', false);
+        $this->get('/admin/santri/1/edit')->assertOk()->assertSee('data-photo-form', false);
+        $this->get('/admin/santri/1/kartu-qr')->assertOk()->assertSee('data-card-qr', false);
+
+        $this->get('/admin/nilai')
+            ->assertOk()
+            ->assertSee('data-admin-grade-form', false)
+            ->assertSee('data-grades-body', false);
+        $this->get('/admin/tagihan')
+            ->assertOk()
+            ->assertSee('data-payment-filters', false)
+            ->assertSee('data-payments-body', false);
+        $this->get('/admin/tagihan/form')->assertOk()->assertSee('data-payment-form', false);
+        $this->get('/admin/izin')
+            ->assertOk()
+            ->assertSee('data-transactions-body', false);
+        $this->get('/admin/izin/1')
+            ->assertOk()
+            ->assertSee('data-transaction-detail', false)
+            ->assertSee('data-approve-transaction', false);
+    }
+
+    public function test_guru_and_shared_pages_render_api_driven_controls(): void
+    {
+        $this->get('/guru/santri')
+            ->assertOk()
+            ->assertSee('data-student-filters', false)
+            ->assertSee('data-students-body', false);
+
+        $this->get('/guru/nilai')
+            ->assertOk()
+            ->assertSee('data-grade-filters', false)
+            ->assertSee('data-grades-body', false);
+        $this->get('/guru/nilai/form')
+            ->assertOk()
+            ->assertSee('data-guru-grade-form', false);
+
+        $this->get('/notifikasi')
+            ->assertOk()
+            ->assertSee('data-notification-filters', false)
+            ->assertSee('data-mark-all-read', false);
+        $this->get('/santri/1')
+            ->assertOk()
+            ->assertSee('data-student-detail', false)
+            ->assertSee('data-student-history-link', false);
+        $this->get('/riwayat/santri/1')
+            ->assertOk()
+            ->assertSee('data-history-attendances-body', false)
+            ->assertSee('data-history-grades-body', false);
+    }
+
     public function test_error_pages_render_without_the_authenticated_app_shell(): void
     {
         $this->get('/403')

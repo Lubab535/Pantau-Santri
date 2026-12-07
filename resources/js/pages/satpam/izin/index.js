@@ -56,7 +56,8 @@ export function initializeSatpamTransactionListPage() {
             witnessCell.className = 'px-4 py-3';
             witnessCell.append(createStatusBadge(witness?.decision ?? 'menunggu'));
             const link = createElement('a', 'Lihat detail', 'font-medium text-emerald-800 hover:underline');
-            link.href = tbody.dataset.detailUrl.replace('__ID__', encodeURIComponent(transaction.id));
+            const detailUrl = tbody.closest('table').dataset.detailUrl;
+            link.href = detailUrl.replace('__ID__', encodeURIComponent(transaction.id));
             const actionCell = document.createElement('td');
             actionCell.className = 'px-4 py-3';
             actionCell.append(link);

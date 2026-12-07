@@ -17,10 +17,8 @@
             </form>
         </x-ui.card>
         <x-ui.card>
-            <x-ui.table :headers="['Anak', 'Mata pelajaran', 'Penilaian', 'Semester', 'Nilai', 'Guru', 'Catatan']">
-                <tbody class="divide-y divide-slate-100 bg-white" data-grades-body>
+            <x-ui.table :headers="['Anak', 'Mata pelajaran', 'Penilaian', 'Semester', 'Nilai', 'Guru', 'Catatan']" body="grades">
                     <tr><td class="px-4 py-8 text-center text-sm text-slate-500" colspan="7">Memuat nilai…</td></tr>
-                </tbody>
             </x-ui.table>
             <nav class="mt-4 flex items-center justify-between gap-3" data-pagination aria-label="Halaman nilai">
                 <button type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-sm disabled:opacity-50" data-page-prev disabled>Sebelumnya</button>

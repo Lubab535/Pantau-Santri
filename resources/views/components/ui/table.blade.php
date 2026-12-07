@@ -1,4 +1,4 @@
-@props(['headers' => []])
+@props(['headers' => [], 'body' => null])
 
 <div class="overflow-x-auto rounded-xl border border-slate-200">
     <table {{ $attributes->merge(['class' => 'min-w-full divide-y divide-slate-200 text-left text-sm']) }}>
@@ -11,7 +11,10 @@
                 </tr>
             </thead>
         @endif
-        <tbody class="divide-y divide-slate-100 bg-white">
+        <tbody
+            class="divide-y divide-slate-100 bg-white"
+            @if ($body) data-{{ $body }}-body @endif
+        >
             {{ $slot }}
         </tbody>
     </table>
