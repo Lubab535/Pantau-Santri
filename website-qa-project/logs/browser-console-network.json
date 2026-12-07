@@ -1,0 +1,156 @@
+[
+  {
+    "context": "PUBLIC_INVALID_LOGIN",
+    "pageUrl": "http://localhost:8000/login",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/api/auth/login",
+    "method": "POST",
+    "status": 401
+  },
+  {
+    "context": "PUBLIC_INVALID_LOGIN",
+    "url": "http://localhost:8000/login",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  },
+  {
+    "context": "PUBLIC_ERRORS_SWAGGER",
+    "pageUrl": "http://localhost:8000/404",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/500",
+    "method": "GET",
+    "status": 500
+  },
+  {
+    "context": "PUBLIC_ERRORS_SWAGGER",
+    "url": "http://localhost:8000/500",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  },
+  {
+    "context": "ADMIN_DASHBOARD",
+    "pageUrl": "http://localhost:8000/api/documentation",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/docs?api-docs.json",
+    "method": "GET",
+    "status": 404
+  },
+  {
+    "context": "ADMIN_DASHBOARD",
+    "url": "http://localhost:8000/api/documentation",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "context": "SATPAM",
+    "pageUrl": "http://localhost:8000/satpam/izin",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/api/users",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "context": "SATPAM",
+    "url": "http://localhost:8000/satpam/izin",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+    "context": "GURU",
+    "pageUrl": "http://localhost:8000/guru/santri",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/api/items?search=&page=1&per_page=15",
+    "method": "GET",
+    "status": 422
+  },
+  {
+    "context": "GURU",
+    "url": "http://localhost:8000/guru/santri",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+  },
+  {
+    "context": "GURU",
+    "pageUrl": "http://localhost:8000/guru/nilai/form",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/api/attendances",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "context": "GURU",
+    "url": "http://localhost:8000/guru/nilai/form",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+    "context": "GURU",
+    "pageUrl": "http://localhost:8000/guru/nilai/form",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/api/payments",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "context": "GURU",
+    "url": "http://localhost:8000/guru/nilai/form",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+    "context": "GURU",
+    "pageUrl": "http://localhost:8000/guru/nilai/form",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/api/items/1/history",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "context": "GURU",
+    "url": "http://localhost:8000/guru/nilai/form",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+    "context": "WALI_NILAI_BUG",
+    "pageUrl": "http://localhost:8000/wali/nilai",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/api/items/2",
+    "method": "GET",
+    "status": 404
+  },
+  {
+    "context": "WALI_NILAI_BUG",
+    "url": "http://localhost:8000/wali/nilai",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "context": "WALI_NILAI_BUG",
+    "pageUrl": "http://localhost:8000/wali/nilai",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/api/transactions/2",
+    "method": "GET",
+    "status": 404
+  },
+  {
+    "context": "WALI_NILAI_BUG",
+    "url": "http://localhost:8000/wali/nilai",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "context": "WALI_NILAI_BUG",
+    "pageUrl": "http://localhost:8000/wali/nilai",
+    "type": "http_error",
+    "requestUrl": "http://localhost:8000/api/users",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "context": "WALI_NILAI_BUG",
+    "url": "http://localhost:8000/wali/nilai",
+    "type": "console.error",
+    "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  }
+]

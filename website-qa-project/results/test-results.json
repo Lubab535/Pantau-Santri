@@ -1,0 +1,1023 @@
+{
+  "summary": {
+    "total": 40,
+    "executed": 31,
+    "passed": 28,
+    "failed": 3,
+    "blocked": 0,
+    "notTested": 9,
+    "passRate": 90.32
+  },
+  "results": [
+    {
+      "testCaseId": "TC001",
+      "moduleId": "MOD-AUTH",
+      "featureId": "FEAT-AUTH-02",
+      "requirementId": "REQ-AUTH-02",
+      "page": "/login",
+      "role": "Public",
+      "objective": "Memastikan halaman login tampil lengkap dalam Bahasa Indonesia",
+      "testType": "UI & Functional",
+      "status": "PASS",
+      "actualResult": "Halaman login tampil dengan heading \"Selamat datang\" dan form [data-login-form].",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P01_LOGIN.png",
+        "website-qa-project/screenshots/TC001_PUBLIC_LOGIN_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:18.376Z"
+    },
+    {
+      "testCaseId": "TC002",
+      "moduleId": "MOD-AUTH",
+      "featureId": "FEAT-AUTH-01",
+      "requirementId": "REQ-AUTH-01",
+      "page": "/register",
+      "role": "Public",
+      "objective": "Memastikan halaman registrasi menampilkan field NIS hanya saat peran Wali dipilih",
+      "testType": "UI & Functional",
+      "status": "PASS",
+      "actualResult": "Field NIS tampil untuk Wali (true) dan tersembunyi untuk Satpam (true).",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P02_REGISTER.png",
+        "website-qa-project/screenshots/TC002_PUBLIC_REGISTER_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:20.101Z"
+    },
+    {
+      "testCaseId": "TC003",
+      "moduleId": "MOD-AUTH",
+      "featureId": "FEAT-AUTH-02",
+      "requirementId": "REQ-AUTH-03",
+      "page": "/login",
+      "role": "Public",
+      "objective": "Memastikan login dengan kredensial tidak valid ditolak dengan HTTP 401 dan pesan error",
+      "testType": "Negative Testing",
+      "status": "PASS",
+      "actualResult": "API mengembalikan HTTP 401 dan UI menampilkan pesan: \"Email atau kata sandi salah.\".",
+      "screenshots": [
+        "website-qa-project/screenshots/TC003_PUBLIC_LOGIN_INVALID_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [
+          {
+            "context": "PUBLIC_INVALID_LOGIN",
+            "url": "http://localhost:8000/login",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          }
+        ],
+        "pageErrors": [],
+        "httpErrors": [
+          {
+            "context": "PUBLIC_INVALID_LOGIN",
+            "pageUrl": "http://localhost:8000/login",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/api/auth/login",
+            "method": "POST",
+            "status": 401
+          }
+        ]
+      },
+      "executed_at": "2026-12-07T05:52:21.679Z"
+    },
+    {
+      "testCaseId": "TC004",
+      "moduleId": "MOD-AUTH",
+      "featureId": "FEAT-AUTH-03",
+      "requirementId": "REQ-AUTH-04",
+      "page": "/dashboard/admin",
+      "role": "Public (Unauthenticated)",
+      "objective": "Memastikan akses halaman dashboard tanpa token diarahkan ke /login",
+      "testType": "Authorization & Security",
+      "status": "PASS",
+      "actualResult": "Navigasi tanpa token diarahkan ke http://localhost:8000/login.",
+      "screenshots": [
+        "website-qa-project/screenshots/TC004_PUBLIC_AUTH_GUARD_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:23.129Z"
+    },
+    {
+      "testCaseId": "TC005",
+      "moduleId": "MOD-SHARED",
+      "featureId": "FEAT-SHARED-04",
+      "requirementId": "REQ-SHARED-04",
+      "page": "/401,/403,/404,/500,/api/documentation",
+      "role": "Public",
+      "objective": "Memeriksa halaman error statis dan ketersediaan Swagger UI",
+      "testType": "UI & Availability",
+      "status": "PASS",
+      "actualResult": "Status halaman error: {\"401\":200,\"403\":200,\"404\":200,\"500\":500}. Swagger /api/documentation mengembalikan HTTP 200.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P31_ERROR_403.png",
+        "website-qa-project/screenshots/TC005_PUBLIC_ERROR_PAGES_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [
+          {
+            "context": "PUBLIC_ERRORS_SWAGGER",
+            "url": "http://localhost:8000/500",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+          }
+        ],
+        "pageErrors": [],
+        "httpErrors": [
+          {
+            "context": "PUBLIC_ERRORS_SWAGGER",
+            "pageUrl": "http://localhost:8000/404",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/500",
+            "method": "GET",
+            "status": 500
+          }
+        ]
+      },
+      "executed_at": "2026-12-07T05:52:27.029Z"
+    },
+    {
+      "testCaseId": "TC006",
+      "moduleId": "MOD-DASH",
+      "featureId": "FEAT-DASH-01",
+      "requirementId": "REQ-DASH-01",
+      "page": "/dashboard/admin",
+      "role": "Admin",
+      "objective": "Login Admin dan memverifikasi 5 kartu metrik dashboard & sidebar",
+      "testType": "Functional & UI",
+      "status": "PASS",
+      "actualResult": "Sidebar memuat 7 menu (Dashboard, Pengguna, Kategori, Data Santri, Nilai, Tagihan, Izin Keluar). Metrik terisi.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P03_ADMIN_DASHBOARD.png",
+        "website-qa-project/screenshots/TC006_ADMIN_DASHBOARD_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [
+          {
+            "context": "ADMIN_DASHBOARD",
+            "url": "http://localhost:8000/api/documentation",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          }
+        ],
+        "pageErrors": [],
+        "httpErrors": [
+          {
+            "context": "ADMIN_DASHBOARD",
+            "pageUrl": "http://localhost:8000/api/documentation",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/docs?api-docs.json",
+            "method": "GET",
+            "status": 404
+          }
+        ]
+      },
+      "executed_at": "2026-12-07T05:52:30.110Z"
+    },
+    {
+      "testCaseId": "TC007",
+      "moduleId": "MOD-USER",
+      "featureId": "FEAT-USER-01",
+      "requirementId": "REQ-USER-01",
+      "page": "/admin/pengguna",
+      "role": "Admin",
+      "objective": "Menampilkan daftar pengguna dan memfilter berdasarkan peran Wali (read-only GET)",
+      "testType": "Functional (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Filter role=wali menampilkan 12 baris akun wali pada halaman 1.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P04_ADMIN_PENGGUNA.png",
+        "website-qa-project/screenshots/TC007_ADMIN_USERS_FILTER_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:32.623Z"
+    },
+    {
+      "testCaseId": "TC008",
+      "moduleId": "MOD-CAT",
+      "featureId": "FEAT-CAT-01",
+      "requirementId": "REQ-CAT-01",
+      "page": "/admin/kategori",
+      "role": "Admin",
+      "objective": "Memeriksa daftar kategori dan pembukaan modal tambah kategori tanpa submit",
+      "testType": "Functional & UI (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Menampilkan 10 kategori; modal Tambah kategori terbuka (true) dan ditutup aman.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P05_ADMIN_KATEGORI.png",
+        "website-qa-project/screenshots/TC008_ADMIN_CATEGORIES_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:35.034Z"
+    },
+    {
+      "testCaseId": "TC009",
+      "moduleId": "MOD-SANTRI",
+      "featureId": "FEAT-SANTRI-01",
+      "requirementId": "REQ-SANTRI-01",
+      "page": "/admin/santri",
+      "role": "Admin",
+      "objective": "Menampilkan daftar santri berpaginasi dan mencari berdasarkan NIS DEMO-000001",
+      "testType": "Functional (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Halaman awal menampilkan 15 baris; pencarian DEMO-000001 menampilkan 1 baris.",
+      "screenshots": [
+        "website-qa-project/screenshots/TC009_ADMIN_STUDENTS_SEARCH_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:37.197Z"
+    },
+    {
+      "testCaseId": "TC010",
+      "moduleId": "MOD-SANTRI",
+      "featureId": "FEAT-SANTRI-02",
+      "requirementId": "REQ-SANTRI-02",
+      "page": "/admin/santri/create & /admin/santri/1/edit",
+      "role": "Admin",
+      "objective": "Memeriksa form tambah dan ubah data santri beserta pratinjau form unggah foto",
+      "testType": "UI & Form Hydration",
+      "status": "PASS",
+      "actualResult": "Form create tampil (true); form edit terisi NIS \"DEMO-000001\" dengan form foto (true).",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P08_ADMIN_SANTRI_EDIT.png",
+        "website-qa-project/screenshots/TC010_ADMIN_STUDENT_FORM_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:40.229Z"
+    },
+    {
+      "testCaseId": "TC011",
+      "moduleId": "MOD-SANTRI",
+      "featureId": "FEAT-SANTRI-04",
+      "requirementId": "REQ-SANTRI-04",
+      "page": "/admin/santri/1/kartu-qr",
+      "role": "Admin",
+      "objective": "Memastikan halaman Kartu QR Santri memuat biodata dan gambar QR Code dari API",
+      "testType": "Functional & UI",
+      "status": "FAIL",
+      "actualResult": "Kartu QR menampilkan nama=\"Memuat…\", src gambar QR=kosong karena initializeAdminStudentQrPage tidak didaftarkan di resources/js/app.js.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P09_ADMIN_KARTU_QR.png",
+        "website-qa-project/screenshots/TC011_ADMIN_KARTU_QR_STEP01_FAIL.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:41.623Z"
+    },
+    {
+      "testCaseId": "TC012",
+      "moduleId": "MOD-NILAI",
+      "featureId": "FEAT-NILAI-01",
+      "requirementId": "REQ-NILAI-01",
+      "page": "/admin/nilai",
+      "role": "Admin",
+      "objective": "Memeriksa daftar nilai santri dan kontrol filter pada halaman Admin Nilai",
+      "testType": "Functional (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Menampilkan 15 baris nilai pada halaman 1.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P10_ADMIN_NILAI.png",
+        "website-qa-project/screenshots/TC012_ADMIN_GRADES_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:43.274Z"
+    },
+    {
+      "testCaseId": "TC013",
+      "moduleId": "MOD-TAGIHAN",
+      "featureId": "FEAT-TAGIHAN-01",
+      "requirementId": "REQ-TAGIHAN-01",
+      "page": "/admin/tagihan & /admin/tagihan/form",
+      "role": "Admin",
+      "objective": "Memeriksa daftar tagihan (empty state pada DB demo) dan form buat tagihan",
+      "testType": "UI & Functional (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Daftar tagihan menampilkan \"Belum ada tagihan yang sesuai.\"; form tagihan tampil (true).",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P12_ADMIN_TAGIHAN_FORM.png",
+        "website-qa-project/screenshots/TC013_ADMIN_PAYMENTS_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:46.066Z"
+    },
+    {
+      "testCaseId": "TC014",
+      "moduleId": "MOD-IZIN",
+      "featureId": "FEAT-IZIN-02",
+      "requirementId": "REQ-IZIN-02",
+      "page": "/admin/izin & /admin/izin/1",
+      "role": "Admin",
+      "objective": "Memeriksa daftar izin keluar dan detail izin berstatus diajukan beserta kontrol saksi Pengurus",
+      "testType": "Functional & UI (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Menampilkan 8 permohonan izin; detail DEMO-IZIN-0001 tampil dengan tombol Setujui aktif (true).",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P14_ADMIN_IZIN_DETAIL.png",
+        "website-qa-project/screenshots/TC014_ADMIN_IZIN_DETAIL_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:48.830Z"
+    },
+    {
+      "testCaseId": "TC015",
+      "moduleId": "MOD-SHARED",
+      "featureId": "FEAT-SHARED-01",
+      "requirementId": "REQ-SHARED-01",
+      "page": "/santri/1, /riwayat/santri/1, /notifikasi",
+      "role": "Admin (Shared)",
+      "objective": "Memeriksa halaman bersama Detail Santri, Riwayat Santri, dan Notifikasi",
+      "testType": "UI & Functional (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Detail dan riwayat Santri Demo 01 termuat; pada tabel Nilai di /riwayat/santri/1 ditemukan 3 kolom skor terbungkus badge status (BUG-003).",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P16_SHARED_RIWAYAT.png",
+        "website-qa-project/screenshots/TC015_SHARED_HISTORY_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:52.882Z"
+    },
+    {
+      "testCaseId": "TC016",
+      "moduleId": "MOD-UI",
+      "featureId": "FEAT-UI-01",
+      "requirementId": "REQ-UI-01",
+      "page": "/dashboard/admin (390x844)",
+      "role": "Admin",
+      "objective": "Memeriksa tata letak responsif mobile 390x844 dan drawer sidebar",
+      "testType": "UI & Responsive Testing",
+      "status": "PASS",
+      "actualResult": "Overflow horizontal: false; tombol hamburger tampil dan membuka drawer sidebar (true).",
+      "screenshots": [
+        "website-qa-project/screenshots/TC016_ADMIN_MOBILE_RESPONSIVE_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:55.859Z"
+    },
+    {
+      "testCaseId": "TC017",
+      "moduleId": "MOD-DASH",
+      "featureId": "FEAT-DASH-02",
+      "requirementId": "REQ-DASH-02",
+      "page": "/dashboard/satpam",
+      "role": "Satpam",
+      "objective": "Login Satpam dan verifikasi dashboard Satpam",
+      "testType": "Functional & UI",
+      "status": "PASS",
+      "actualResult": "Dashboard Satpam tampil dengan 4 kartu metrik dan 5 menu sidebar Satpam.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P18_SATPAM_DASHBOARD.png",
+        "website-qa-project/screenshots/TC017_SATPAM_DASHBOARD_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:52:59.605Z"
+    },
+    {
+      "testCaseId": "TC018",
+      "moduleId": "MOD-ABSENSI",
+      "featureId": "FEAT-ABSEN-01",
+      "requirementId": "REQ-ABSEN-01",
+      "page": "/satpam/scan",
+      "role": "Satpam",
+      "objective": "Memeriksa antarmuka pemindai QR kamera dan fallback input manual kode QR (tanpa submit scan)",
+      "testType": "UI & Readiness (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Kontainer #qr-reader, tombol kamera, dan form input manual [data-qr-form] tampil.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P19_SATPAM_SCAN.png",
+        "website-qa-project/screenshots/TC018_SATPAM_SCAN_UI_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:00.984Z"
+    },
+    {
+      "testCaseId": "TC019",
+      "moduleId": "MOD-SANTRI",
+      "featureId": "FEAT-SANTRI-05",
+      "requirementId": "REQ-SANTRI-05",
+      "page": "/satpam/cek-santri",
+      "role": "Satpam",
+      "objective": "Mencari santri pada halaman Cek Santri Satpam",
+      "testType": "Functional (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Pencarian Santri Demo 01 menampilkan kartu hasil dengan NIS DEMO-000001 dan status keberadaan.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P20_SATPAM_CEK_SANTRI.png",
+        "website-qa-project/screenshots/TC019_SATPAM_CEK_SANTRI_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:02.933Z"
+    },
+    {
+      "testCaseId": "TC020",
+      "moduleId": "MOD-IZIN",
+      "featureId": "FEAT-IZIN-03",
+      "requirementId": "REQ-IZIN-03",
+      "page": "/satpam/absensi & /satpam/izin",
+      "role": "Satpam",
+      "objective": "Memeriksa daftar absensi (empty state) dan daftar izin keluar Satpam",
+      "testType": "Functional (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Halaman absensi menampilkan empty state; daftar izin Satpam menampilkan 8 permohonan.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P22_SATPAM_IZIN.png",
+        "website-qa-project/screenshots/TC020_SATPAM_IZIN_LIST_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:05.653Z"
+    },
+    {
+      "testCaseId": "TC021",
+      "moduleId": "MOD-AUTHZ",
+      "featureId": "FEAT-AUTHZ-01",
+      "requirementId": "REQ-AUTHZ-01",
+      "page": "/dashboard/admin & GET /api/users",
+      "role": "Satpam",
+      "objective": "Memverifikasi penolakan akses lintas-role Satpam ke halaman & API Admin",
+      "testType": "Authorization Testing",
+      "status": "PASS",
+      "actualResult": "GET /api/users mengembalikan HTTP 403; akses /dashboard/admin diarahkan ke http://localhost:8000/403.",
+      "screenshots": [
+        "website-qa-project/screenshots/TC021_SATPAM_RBAC_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [
+          {
+            "context": "SATPAM",
+            "url": "http://localhost:8000/satpam/izin",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+          }
+        ],
+        "pageErrors": [],
+        "httpErrors": [
+          {
+            "context": "SATPAM",
+            "pageUrl": "http://localhost:8000/satpam/izin",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/api/users",
+            "method": "GET",
+            "status": 403
+          }
+        ]
+      },
+      "executed_at": "2026-12-07T05:53:07.116Z"
+    },
+    {
+      "testCaseId": "TC022",
+      "moduleId": "MOD-DASH",
+      "featureId": "FEAT-DASH-03",
+      "requirementId": "REQ-DASH-03",
+      "page": "/dashboard/guru",
+      "role": "Guru",
+      "objective": "Login Guru dan verifikasi 3 metrik dashboard Guru",
+      "testType": "Functional & UI",
+      "status": "PASS",
+      "actualResult": "Dashboard Guru tampil dengan metrik santri aktif, jumlah nilai saya, dan rata-rata nilai.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P23_GURU_DASHBOARD.png",
+        "website-qa-project/screenshots/TC022_GURU_DASHBOARD_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:12.042Z"
+    },
+    {
+      "testCaseId": "TC023",
+      "moduleId": "MOD-SANTRI",
+      "featureId": "FEAT-SANTRI-06",
+      "requirementId": "REQ-SANTRI-06",
+      "page": "/guru/santri",
+      "role": "Guru",
+      "objective": "Memeriksa pemuatan awal daftar santri pada halaman Data Santri Guru",
+      "testType": "Functional (Read-Only)",
+      "status": "FAIL",
+      "actualResult": "Pemuatan awal mengirim GET /api/items?search=&page=1&per_page=15 yang ditolak HTTP 422 (\"Data yang dikirim tidak valid.\"); tabel tetap macet pada \"Memuat data santri…\".",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P24_GURU_SANTRI.png",
+        "website-qa-project/screenshots/TC023_GURU_SANTRI_STEP01_FAIL.png"
+      ],
+      "errors": {
+        "consoleErrors": [
+          {
+            "context": "GURU",
+            "url": "http://localhost:8000/guru/santri",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+          }
+        ],
+        "pageErrors": [],
+        "httpErrors": [
+          {
+            "context": "GURU",
+            "pageUrl": "http://localhost:8000/guru/santri",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/api/items?search=&page=1&per_page=15",
+            "method": "GET",
+            "status": 422
+          }
+        ]
+      },
+      "executed_at": "2026-12-07T05:53:13.395Z"
+    },
+    {
+      "testCaseId": "TC023B",
+      "moduleId": "MOD-NILAI",
+      "featureId": "FEAT-NILAI-02",
+      "requirementId": "REQ-NILAI-02",
+      "page": "/guru/nilai & /guru/nilai/form",
+      "role": "Guru",
+      "objective": "Memeriksa daftar nilai dan form nilai untuk peran Guru",
+      "testType": "Functional (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Menampilkan 15 baris nilai (aksi Ubah/Hapus hanya muncul pada nilai milik Guru login) serta form tambah nilai tampil normal.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P25_GURU_NILAI.png",
+        "website-qa-project/screenshots/TC023B_GURU_NILAI_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:16.349Z"
+    },
+    {
+      "testCaseId": "TC024",
+      "moduleId": "MOD-AUTHZ",
+      "featureId": "FEAT-AUTHZ-02",
+      "requirementId": "REQ-AUTHZ-02",
+      "page": "API /attendances, /payments, /items/1/history",
+      "role": "Guru",
+      "objective": "Memverifikasi pembatasan akses Guru terhadap modul absensi, tagihan, dan riwayat santri",
+      "testType": "Authorization Testing",
+      "status": "PASS",
+      "actualResult": "Status HTTP untuk Guru: attendances=403, payments=403, item history=403.",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [
+          {
+            "context": "GURU",
+            "url": "http://localhost:8000/guru/nilai/form",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+          },
+          {
+            "context": "GURU",
+            "url": "http://localhost:8000/guru/nilai/form",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+          },
+          {
+            "context": "GURU",
+            "url": "http://localhost:8000/guru/nilai/form",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+          }
+        ],
+        "pageErrors": [],
+        "httpErrors": [
+          {
+            "context": "GURU",
+            "pageUrl": "http://localhost:8000/guru/nilai/form",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/api/attendances",
+            "method": "GET",
+            "status": 403
+          },
+          {
+            "context": "GURU",
+            "pageUrl": "http://localhost:8000/guru/nilai/form",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/api/payments",
+            "method": "GET",
+            "status": 403
+          },
+          {
+            "context": "GURU",
+            "pageUrl": "http://localhost:8000/guru/nilai/form",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/api/items/1/history",
+            "method": "GET",
+            "status": 403
+          }
+        ]
+      },
+      "executed_at": "2026-12-07T05:53:16.480Z"
+    },
+    {
+      "testCaseId": "TC025",
+      "moduleId": "MOD-DASH",
+      "featureId": "FEAT-DASH-04",
+      "requirementId": "REQ-DASH-04",
+      "page": "/dashboard/wali",
+      "role": "Wali",
+      "objective": "Login Wali Santri dan verifikasi ringkasan anak terhubung",
+      "testType": "Functional & UI",
+      "status": "PASS",
+      "actualResult": "Dashboard Wali tampil dengan 3 metrik dan daftar anak terhubung.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P27_WALI_DASHBOARD.png",
+        "website-qa-project/screenshots/TC025_WALI_DASHBOARD_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:20.291Z"
+    },
+    {
+      "testCaseId": "TC026",
+      "moduleId": "MOD-IZIN",
+      "featureId": "FEAT-IZIN-01",
+      "requirementId": "REQ-IZIN-01",
+      "page": "/wali/anak, /wali/izin, /wali/izin/create",
+      "role": "Wali",
+      "objective": "Memeriksa data anak terhubung (Santri Demo 01 & 13), daftar izin, dan form ajukan izin",
+      "testType": "Functional & UI (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Halaman Data Anak menampilkan Santri Demo 01 dan Santri Demo 13; daftar izin dan form ajukan izin tampil normal.",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P30_WALI_IZIN_CREATE.png",
+        "website-qa-project/screenshots/TC026_WALI_ANAK_IZIN_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:24.302Z"
+    },
+    {
+      "testCaseId": "TC027",
+      "moduleId": "MOD-TAGIHAN",
+      "featureId": "FEAT-TAGIHAN-02",
+      "requirementId": "REQ-TAGIHAN-02",
+      "page": "/wali/tagihan",
+      "role": "Wali",
+      "objective": "Memeriksa tampilan Tagihan Anak pada halaman Wali (kondisi DB demo: 0 tagihan)",
+      "testType": "Functional (Read-Only)",
+      "status": "PASS",
+      "actualResult": "Saat data kosong menampilkan \"Belum ada tagihan untuk anak yang terhubung.\". Catatan kode: renderPayments() di resources/js/pages/wali/tagihan/index.js belum meng-import createElement (berpotensi ReferenceError saat ada tagihan; dicatat sebagai BUG-005).",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P32_WALI_TAGIHAN.png",
+        "website-qa-project/screenshots/TC027_WALI_TAGIHAN_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:25.668Z"
+    },
+    {
+      "testCaseId": "TC028",
+      "moduleId": "MOD-NILAI",
+      "featureId": "FEAT-NILAI-03",
+      "requirementId": "REQ-NILAI-03",
+      "page": "/wali/nilai",
+      "role": "Wali",
+      "objective": "Menampilkan daftar nilai anak pada halaman Nilai Wali Santri",
+      "testType": "Functional & Runtime Error Check",
+      "status": "FAIL",
+      "actualResult": "Halaman menampilkan banner error \"createElement is not defined\" dan tabel tetap macet pada \"Memuat nilai…\".",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P33_WALI_NILAI.png",
+        "website-qa-project/screenshots/TC028_WALI_NILAI_STEP01_FAIL.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:27.072Z"
+    },
+    {
+      "testCaseId": "TC029",
+      "moduleId": "MOD-AUTHZ",
+      "featureId": "FEAT-AUTHZ-03",
+      "requirementId": "REQ-AUTHZ-03",
+      "page": "API /items/2, /transactions/2, /users",
+      "role": "Wali 01",
+      "objective": "Memverifikasi isolasi data antar-Wali dan blokir endpoint Admin",
+      "testType": "Authorization & Security",
+      "status": "PASS",
+      "actualResult": "Akses Wali 01 ke santri/izin Wali 02 mengembalikan 404 (otherItem=404, otherTx=404); akses /api/users mengembalikan 403.",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [
+          {
+            "context": "WALI_NILAI_BUG",
+            "url": "http://localhost:8000/wali/nilai",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          },
+          {
+            "context": "WALI_NILAI_BUG",
+            "url": "http://localhost:8000/wali/nilai",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          },
+          {
+            "context": "WALI_NILAI_BUG",
+            "url": "http://localhost:8000/wali/nilai",
+            "type": "console.error",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+          }
+        ],
+        "pageErrors": [],
+        "httpErrors": [
+          {
+            "context": "WALI_NILAI_BUG",
+            "pageUrl": "http://localhost:8000/wali/nilai",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/api/items/2",
+            "method": "GET",
+            "status": 404
+          },
+          {
+            "context": "WALI_NILAI_BUG",
+            "pageUrl": "http://localhost:8000/wali/nilai",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/api/transactions/2",
+            "method": "GET",
+            "status": 404
+          },
+          {
+            "context": "WALI_NILAI_BUG",
+            "pageUrl": "http://localhost:8000/wali/nilai",
+            "type": "http_error",
+            "requestUrl": "http://localhost:8000/api/users",
+            "method": "GET",
+            "status": 403
+          }
+        ]
+      },
+      "executed_at": "2026-12-07T05:53:27.226Z"
+    },
+    {
+      "testCaseId": "TC030",
+      "moduleId": "MOD-IZIN",
+      "featureId": "FEAT-IZIN-04",
+      "requirementId": "REQ-IZIN-04",
+      "page": "/wali/izin/2",
+      "role": "Wali 02",
+      "objective": "Memverifikasi unduh dokumen izin PDF untuk izin berstatus disetujui (read-only GET)",
+      "testType": "Functional & Integration (DomPDF)",
+      "status": "PASS",
+      "actualResult": "Tombol Unduh dokumen PDF aktif; endpoint mengembalikan HTTP 200 (application/pdf).",
+      "screenshots": [
+        "project-discovery/screenshots/DISC_P34_WALI_IZIN_DETAIL_DISETUJUI.png",
+        "website-qa-project/screenshots/TC030_WALI_IZIN_PDF_STEP01_PASS.png"
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:32.854Z"
+    },
+    {
+      "testCaseId": "TC031",
+      "moduleId": "MOD-AUTH",
+      "featureId": "FEAT-AUTH-01",
+      "requirementId": "REQ-AUTH-01",
+      "page": "/register",
+      "role": "Wali / Satpam / Guru",
+      "objective": "Submit registrasi akun baru & verifikasi binding NIS",
+      "testType": "Functional (Write)",
+      "status": "NOT TESTED",
+      "actualResult": "Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:34.595Z"
+    },
+    {
+      "testCaseId": "TC032",
+      "moduleId": "MOD-USER",
+      "featureId": "FEAT-USER-02",
+      "requirementId": "REQ-USER-02",
+      "page": "/admin/pengguna",
+      "role": "Admin",
+      "objective": "Ubah data user, aktivasi akun Satpam/Guru, dan hapus user",
+      "testType": "Functional (Write)",
+      "status": "NOT TESTED",
+      "actualResult": "Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:34.595Z"
+    },
+    {
+      "testCaseId": "TC033",
+      "moduleId": "MOD-CAT",
+      "featureId": "FEAT-CAT-02",
+      "requirementId": "REQ-CAT-02",
+      "page": "/admin/kategori",
+      "role": "Admin",
+      "objective": "Tambah, ubah, dan hapus kategori",
+      "testType": "Functional (Write)",
+      "status": "NOT TESTED",
+      "actualResult": "Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:34.595Z"
+    },
+    {
+      "testCaseId": "TC034",
+      "moduleId": "MOD-SANTRI",
+      "featureId": "FEAT-SANTRI-03",
+      "requirementId": "REQ-SANTRI-03",
+      "page": "/admin/santri/create & edit",
+      "role": "Admin",
+      "objective": "Simpan santri baru, ubah biodata, unggah foto JPG/PNG, soft delete santri",
+      "testType": "Functional (Write)",
+      "status": "NOT TESTED",
+      "actualResult": "Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:34.595Z"
+    },
+    {
+      "testCaseId": "TC035",
+      "moduleId": "MOD-ABSENSI",
+      "featureId": "FEAT-ABSEN-02",
+      "requirementId": "REQ-ABSEN-02",
+      "page": "/satpam/scan",
+      "role": "Satpam",
+      "objective": "Eksekusi scan QR keluar/masuk, validasi izin berlaku, dan hitung keterlambatan",
+      "testType": "Workflow & Transaction (Write)",
+      "status": "NOT TESTED",
+      "actualResult": "Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:34.595Z"
+    },
+    {
+      "testCaseId": "TC036",
+      "moduleId": "MOD-IZIN",
+      "featureId": "FEAT-IZIN-05",
+      "requirementId": "REQ-IZIN-05",
+      "page": "/wali/izin/create, /admin/izin/{id}, /satpam/izin/{id}",
+      "role": "Wali, Admin, Satpam",
+      "objective": "Ajukan izin baru, persetujuan/penolakan dua saksi, dan pembatalan izin",
+      "testType": "Workflow (Write)",
+      "status": "NOT TESTED",
+      "actualResult": "Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:34.595Z"
+    },
+    {
+      "testCaseId": "TC037",
+      "moduleId": "MOD-TAGIHAN",
+      "featureId": "FEAT-TAGIHAN-03",
+      "requirementId": "REQ-TAGIHAN-03",
+      "page": "/admin/tagihan/form & /admin/tagihan",
+      "role": "Admin",
+      "objective": "Buat/ubah/hapus tagihan dan aksi Catat lunas beserta update kategori tunggakan",
+      "testType": "Functional & Transaction (Write)",
+      "status": "NOT TESTED",
+      "actualResult": "Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:34.595Z"
+    },
+    {
+      "testCaseId": "TC038",
+      "moduleId": "MOD-NILAI",
+      "featureId": "FEAT-NILAI-04",
+      "requirementId": "REQ-NILAI-04",
+      "page": "/admin/nilai & /guru/nilai/form",
+      "role": "Admin, Guru",
+      "objective": "Tambah, ubah, dan hapus nilai serta verifikasi kalkulasi ulang performa belajar",
+      "testType": "Functional (Write)",
+      "status": "NOT TESTED",
+      "actualResult": "Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:34.595Z"
+    },
+    {
+      "testCaseId": "TC039",
+      "moduleId": "MOD-NOTIF",
+      "featureId": "FEAT-SHARED-03",
+      "requirementId": "REQ-SHARED-03",
+      "page": "/notifikasi",
+      "role": "All Auth",
+      "objective": "Tandai satu notifikasi dibaca dan Tandai semua dibaca",
+      "testType": "Functional (Write)",
+      "status": "NOT TESTED",
+      "actualResult": "Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).",
+      "screenshots": [],
+      "errors": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "httpErrors": []
+      },
+      "executed_at": "2026-12-07T05:53:34.595Z"
+    }
+  ]
+}

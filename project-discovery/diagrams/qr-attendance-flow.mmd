@@ -1,0 +1,14 @@
+flowchart TD
+    Start["Satpam Memindai QR Santri (/satpam/scan)"] --> ValidateQR{"QR Valid & Santri Aktif?"}
+    ValidateQR -->|"Tidak"| Err404["HTTP 404: QR tidak ditemukan / nonaktif"]
+    ValidateQR -->|"Ya"| CheckStatus{"Status Santri saat ini = Di Dalam?"}
+    CheckStatus -->|"Ya (Arah Keluar)"| FindIzin{"Ada Izin Disetujui & Berlaku?"}
+    FindIzin -->|"Tidak"| Err422["HTTP 422: Santri tidak memiliki izin keluar berlaku"]
+    FindIzin -->|"Ya"| Outbound["Simpan Attendance (keluar), Status Santri -> Izin, Status Izin -> berlangsung"]
+    Outbound --> NotifyWali1["Kirim Notifikasi ke Wali"]
+    CheckStatus -->|"Tidak (Arah Masuk)"| CheckLate{"Ada Izin berlangsung/terlambat & lewat return_date?"}
+    CheckLate -->|"Ya"| MarkLate["is_late = true, late_minutes = max(1, selisih menit)"]
+    CheckLate -->|"Tidak"| MarkOnTime["is_late = false, late_minutes = 0"]
+    MarkLate --> Inbound["Simpan Attendance (masuk), Status Santri -> Di Dalam, Izin -> selesai"]
+    MarkOnTime --> Inbound
+    Inbound --> NotifyWali2["Kirim Notifikasi ke Wali"]

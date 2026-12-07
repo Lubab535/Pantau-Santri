@@ -1,0 +1,74 @@
+{
+  "totalBugs": 5,
+  "bugs": [
+    {
+      "bugId": "BUG-001",
+      "title": "Halaman Kartu QR Santri (/admin/santri/{id}/kartu-qr) macet pada status \"Memuat…\" dan tidak menampilkan QR",
+      "module": "Data Santri",
+      "feature": "Kartu QR Santri",
+      "affectedPage": "/admin/santri/{id}/kartu-qr",
+      "affectedRole": "Admin / Pengurus",
+      "severity": "High",
+      "priority": "P1",
+      "category": "Confirmed Bug",
+      "expected": "Nama, NIS, kamar, gambar QR Code (base64 SVG/PNG dari /api/items/{id}/qr), dan tombol Cetak kartu berfungsi.",
+      "actual": "Teks tetap \"Memuat…\" dan gambar QR kosong (src=\"\"). Fungsi initializeAdminStudentQrPage di resources/js/pages/admin/santri/kartu-qr.js belum di-import maupun didaftarkan pada rolePages di resources/js/app.js.",
+      "screenshot": "website-qa-project/screenshots/TC011_ADMIN_KARTU_QR_STEP01_FAIL.png"
+    },
+    {
+      "bugId": "BUG-003",
+      "title": "Kolom skor nilai pada halaman Riwayat Santri (/riwayat/santri/{id}) dirender sebagai badge status",
+      "module": "Shared / Riwayat Santri",
+      "feature": "Riwayat Nilai Santri",
+      "affectedPage": "/riwayat/santri/{id}",
+      "affectedRole": "Admin, Satpam, Wali",
+      "severity": "Low",
+      "priority": "P3",
+      "category": "Confirmed Bug",
+      "expected": "Kolom Nilai menampilkan angka skor biasa (mis. 85.00), bukan badge status.",
+      "actual": "resources/js/pages/shared/riwayat/santri.js baris 49-54 memanggil fill(grades, ..., 3) sehingga kolom indeks 3 (score) dibungkus createStatusBadge().",
+      "screenshot": "website-qa-project/screenshots/TC015_SHARED_HISTORY_STEP01_PASS.png"
+    },
+    {
+      "bugId": "BUG-004",
+      "title": "Halaman Data Santri Guru (/guru/santri) gagal memuat data awal akibat HTTP 422 parameter search kosong",
+      "module": "Data Santri",
+      "feature": "Daftar Santri (Guru)",
+      "affectedPage": "/guru/santri",
+      "affectedRole": "Guru",
+      "severity": "High",
+      "priority": "P1",
+      "category": "Confirmed Bug",
+      "expected": "Halaman /guru/santri langsung memuat daftar 15 santri per halaman saat dibuka.",
+      "actual": "resources/js/pages/guru/santri/index.js mengirim query ?search=&page=1&per_page=15; middleware ConvertEmptyStringsToNull mengubah search=\"\" menjadi null yang ditolak IndexItemRequest (rule string tanpa nullable) dengan HTTP 422 (\"Data yang dikirim tidak valid.\").",
+      "screenshot": "website-qa-project/screenshots/TC023_GURU_SANTRI_STEP01_FAIL.png"
+    },
+    {
+      "bugId": "BUG-005",
+      "title": "renderPayments() pada Wali Tagihan memanggil createElement tanpa import",
+      "module": "Tagihan",
+      "feature": "Lihat Tagihan Anak (Wali)",
+      "affectedPage": "/wali/tagihan",
+      "affectedRole": "Wali Santri",
+      "severity": "High",
+      "priority": "P1",
+      "category": "Confirmed Bug (Code & Runtime Risk)",
+      "expected": "Daftar tagihan anak dirender pada tabel ketika terdapat tagihan pada anak terhubung.",
+      "actual": "resources/js/pages/wali/tagihan/index.js baris 50 memanggil createElement(\"tr\", ...) tanpa meng-import createElement dari ../../../components/display.js. Pada DB demo saat ini belum ada data tagihan sehingga hanya jalur empty state yang tereksekusi; ketika tagihan dibuat, renderPayments() akan melempar ReferenceError."
+    },
+    {
+      "bugId": "BUG-002",
+      "title": "Halaman Nilai Wali (/wali/nilai) gagal merender data nilai akibat ReferenceError: createElement is not defined",
+      "module": "Nilai",
+      "feature": "Lihat Nilai Anak (Wali)",
+      "affectedPage": "/wali/nilai",
+      "affectedRole": "Wali Santri",
+      "severity": "High",
+      "priority": "P0",
+      "category": "Confirmed Bug",
+      "expected": "Daftar nilai anak (Matematika, Bahasa Indonesia, Fiqih) tampil pada tabel nilai Wali.",
+      "actual": "UI menampilkan pesan error \"createElement is not defined\" dan tabel tetap pada \"Memuat nilai…\" karena createElement tidak di-import di resources/js/pages/wali/nilai/index.js baris 46.",
+      "screenshot": "website-qa-project/screenshots/TC028_WALI_NILAI_STEP01_FAIL.png"
+    }
+  ]
+}

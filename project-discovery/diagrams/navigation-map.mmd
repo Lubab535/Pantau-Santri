@@ -1,0 +1,45 @@
+flowchart TD
+    Guest["Pengunjung Publik"] --> Login["/login (Masuk)"]
+    Guest --> Reg["/register (Daftar Wali/Satpam/Guru)"]
+    Login -->|"Token Sanctum + Role"| AuthCheck{"Cek Role User"}
+    AuthCheck -->|"admin"| AdmDash["/dashboard/admin"]
+    AuthCheck -->|"satpam"| SatDash["/dashboard/satpam"]
+    AuthCheck -->|"guru"| GurDash["/dashboard/guru"]
+    AuthCheck -->|"wali"| WalDash["/dashboard/wali"]
+
+    AdmDash --> AdmUsers["/admin/pengguna"]
+    AdmDash --> AdmCat["/admin/kategori"]
+    AdmDash --> AdmSan["/admin/santri"]
+    AdmSan --> AdmSanCreate["/admin/santri/create"]
+    AdmSan --> AdmSanEdit["/admin/santri/{id}/edit"]
+    AdmSan --> AdmSanQr["/admin/santri/{id}/kartu-qr"]
+    AdmDash --> AdmNil["/admin/nilai"]
+    AdmDash --> AdmTag["/admin/tagihan"]
+    AdmTag --> AdmTagForm["/admin/tagihan/form"]
+    AdmDash --> AdmIzin["/admin/izin"]
+    AdmIzin --> AdmIzinShow["/admin/izin/{id}"]
+
+    SatDash --> SatScan["/satpam/scan"]
+    SatDash --> SatCek["/satpam/cek-santri"]
+    SatDash --> SatAbs["/satpam/absensi"]
+    SatDash --> SatIzin["/satpam/izin"]
+    SatIzin --> SatIzinShow["/satpam/izin/{id}"]
+
+    GurDash --> GurSan["/guru/santri"]
+    GurDash --> GurNil["/guru/nilai"]
+    GurNil --> GurNilForm["/guru/nilai/form"]
+
+    WalDash --> WalAnak["/wali/anak"]
+    WalDash --> WalIzin["/wali/izin"]
+    WalIzin --> WalIzinCreate["/wali/izin/create"]
+    WalIzin --> WalIzinShow["/wali/izin/{id}"]
+    WalDash --> WalTag["/wali/tagihan"]
+    WalDash --> WalNil["/wali/nilai"]
+
+    AdmDash --> SharedNotif["/notifikasi"]
+    SatDash --> SharedNotif
+    GurDash --> SharedNotif
+    WalDash --> SharedNotif
+    AdmSan --> SharedDet["/santri/{id}"]
+    GurSan --> SharedDet
+    SharedDet --> SharedHist["/riwayat/santri/{id}"]

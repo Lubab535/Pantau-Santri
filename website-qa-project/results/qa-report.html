@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>QA Report — Pantau Santri</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; color: #1e293b; background: #f8fafc; }
+  h1, h2 { color: #065f46; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 18px; min-width: 130px; }
+  .card strong { display: block; font-size: 22px; color: #0f172a; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #065f46; color: #fff; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-weight: bold; font-size: 11px; white-space: nowrap; }
+  .PASS { background: #dcfce7; color: #166534; }
+  .FAIL { background: #fee2e2; color: #991b1b; }
+  .NOT_TESTED { background: #e2e8f0; color: #475569; }
+</style>
+</head>
+<body>
+<h1>Website QA Testing Report — Pantau Santri (Read-Only Scope)</h1>
+<p>Target: <code>http://localhost:8000</code> | Tanggal: 2026-12-07 | Pass Rate: <strong>90.32%</strong> (28 / 31)</p>
+<div class="cards">
+  <div class="card"><span>Total Planned</span><strong>40</strong></div>
+  <div class="card"><span>Executed</span><strong>31</strong></div>
+  <div class="card"><span>Passed</span><strong>28</strong></div>
+  <div class="card"><span>Failed</span><strong>3</strong></div>
+  <div class="card"><span>Not Tested</span><strong>9</strong></div>
+  <div class="card"><span>Bugs Found</span><strong>5</strong></div>
+</div>
+<h2>Ringkasan Temuan Bug</h2>
+<ul><li><strong>BUG-001 [High/P1]</strong> — Halaman Kartu QR Santri (/admin/santri/{id}/kartu-qr) macet pada status "Memuat…" dan tidak menampilkan QR <em>(/admin/santri/{id}/kartu-qr)</em><br><small>Actual: Teks tetap "Memuat…" dan gambar QR kosong (src=""). Fungsi initializeAdminStudentQrPage di resources/js/pages/admin/santri/kartu-qr.js belum di-import maupun didaftarkan pada rolePages di resources/js/app.js.</small></li>
+<li><strong>BUG-002 [High/P0]</strong> — Halaman Nilai Wali (/wali/nilai) gagal merender data nilai akibat ReferenceError: createElement is not defined <em>(/wali/nilai)</em><br><small>Actual: UI menampilkan pesan error "createElement is not defined" dan tabel tetap pada "Memuat nilai…" karena createElement tidak di-import di resources/js/pages/wali/nilai/index.js baris 46.</small></li>
+<li><strong>BUG-003 [Low/P3]</strong> — Kolom skor nilai pada halaman Riwayat Santri (/riwayat/santri/{id}) dirender sebagai badge status <em>(/riwayat/santri/{id})</em><br><small>Actual: resources/js/pages/shared/riwayat/santri.js baris 49-54 memanggil fill(grades, ..., 3) sehingga kolom indeks 3 (score) dibungkus createStatusBadge().</small></li>
+<li><strong>BUG-004 [High/P1]</strong> — Halaman Data Santri Guru (/guru/santri) gagal memuat data awal akibat HTTP 422 parameter search kosong <em>(/guru/santri)</em><br><small>Actual: resources/js/pages/guru/santri/index.js mengirim query ?search=&page=1&per_page=15; middleware ConvertEmptyStringsToNull mengubah search="" menjadi null yang ditolak IndexItemRequest (rule string tanpa nullable) dengan HTTP 422 ("Data yang dikirim tidak valid.").</small></li>
+<li><strong>BUG-005 [High/P1]</strong> — renderPayments() pada Wali Tagihan memanggil createElement tanpa import <em>(/wali/tagihan)</em><br><small>Actual: resources/js/pages/wali/tagihan/index.js baris 50 memanggil createElement("tr", ...) tanpa meng-import createElement dari ../../../components/display.js. Pada DB demo saat ini belum ada data tagihan sehingga hanya jalur empty state yang tereksekusi; ketika tagihan dibuat, renderPayments() akan melempar ReferenceError.</small></li></ul>
+<h2>Hasil Eksekusi Test Case</h2>
+<table>
+  <thead><tr><th>ID</th><th>Peran</th><th>Halaman</th><th>Objektif</th><th>Status</th><th>Actual Result</th></tr></thead>
+  <tbody><tr><td>TC001</td><td>Public</td><td>/login</td><td>Memastikan halaman login tampil lengkap dalam Bahasa Indonesia</td><td><span class='badge PASS'>PASS</span></td><td>Halaman login tampil dengan heading "Selamat datang" dan form [data-login-form].</td></tr>
+<tr><td>TC002</td><td>Public</td><td>/register</td><td>Memastikan halaman registrasi menampilkan field NIS hanya saat peran Wali dipilih</td><td><span class='badge PASS'>PASS</span></td><td>Field NIS tampil untuk Wali (true) dan tersembunyi untuk Satpam (true).</td></tr>
+<tr><td>TC003</td><td>Public</td><td>/login</td><td>Memastikan login dengan kredensial tidak valid ditolak dengan HTTP 401 dan pesan error</td><td><span class='badge PASS'>PASS</span></td><td>API mengembalikan HTTP 401 dan UI menampilkan pesan: "Email atau kata sandi salah.".</td></tr>
+<tr><td>TC004</td><td>Public (Unauthenticated)</td><td>/dashboard/admin</td><td>Memastikan akses halaman dashboard tanpa token diarahkan ke /login</td><td><span class='badge PASS'>PASS</span></td><td>Navigasi tanpa token diarahkan ke http://localhost:8000/login.</td></tr>
+<tr><td>TC005</td><td>Public</td><td>/401,/403,/404,/500,/api/documentation</td><td>Memeriksa halaman error statis dan ketersediaan Swagger UI</td><td><span class='badge PASS'>PASS</span></td><td>Status halaman error: {"401":200,"403":200,"404":200,"500":500}. Swagger /api/documentation mengembalikan HTTP 200.</td></tr>
+<tr><td>TC006</td><td>Admin</td><td>/dashboard/admin</td><td>Login Admin dan memverifikasi 5 kartu metrik dashboard & sidebar</td><td><span class='badge PASS'>PASS</span></td><td>Sidebar memuat 7 menu (Dashboard, Pengguna, Kategori, Data Santri, Nilai, Tagihan, Izin Keluar). Metrik terisi.</td></tr>
+<tr><td>TC007</td><td>Admin</td><td>/admin/pengguna</td><td>Menampilkan daftar pengguna dan memfilter berdasarkan peran Wali (read-only GET)</td><td><span class='badge PASS'>PASS</span></td><td>Filter role=wali menampilkan 12 baris akun wali pada halaman 1.</td></tr>
+<tr><td>TC008</td><td>Admin</td><td>/admin/kategori</td><td>Memeriksa daftar kategori dan pembukaan modal tambah kategori tanpa submit</td><td><span class='badge PASS'>PASS</span></td><td>Menampilkan 10 kategori; modal Tambah kategori terbuka (true) dan ditutup aman.</td></tr>
+<tr><td>TC009</td><td>Admin</td><td>/admin/santri</td><td>Menampilkan daftar santri berpaginasi dan mencari berdasarkan NIS DEMO-000001</td><td><span class='badge PASS'>PASS</span></td><td>Halaman awal menampilkan 15 baris; pencarian DEMO-000001 menampilkan 1 baris.</td></tr>
+<tr><td>TC010</td><td>Admin</td><td>/admin/santri/create & /admin/santri/1/edit</td><td>Memeriksa form tambah dan ubah data santri beserta pratinjau form unggah foto</td><td><span class='badge PASS'>PASS</span></td><td>Form create tampil (true); form edit terisi NIS "DEMO-000001" dengan form foto (true).</td></tr>
+<tr><td>TC011</td><td>Admin</td><td>/admin/santri/1/kartu-qr</td><td>Memastikan halaman Kartu QR Santri memuat biodata dan gambar QR Code dari API</td><td><span class='badge FAIL'>FAIL</span></td><td>Kartu QR menampilkan nama="Memuat…", src gambar QR=kosong karena initializeAdminStudentQrPage tidak didaftarkan di resources/js/app.js.</td></tr>
+<tr><td>TC012</td><td>Admin</td><td>/admin/nilai</td><td>Memeriksa daftar nilai santri dan kontrol filter pada halaman Admin Nilai</td><td><span class='badge PASS'>PASS</span></td><td>Menampilkan 15 baris nilai pada halaman 1.</td></tr>
+<tr><td>TC013</td><td>Admin</td><td>/admin/tagihan & /admin/tagihan/form</td><td>Memeriksa daftar tagihan (empty state pada DB demo) dan form buat tagihan</td><td><span class='badge PASS'>PASS</span></td><td>Daftar tagihan menampilkan "Belum ada tagihan yang sesuai."; form tagihan tampil (true).</td></tr>
+<tr><td>TC014</td><td>Admin</td><td>/admin/izin & /admin/izin/1</td><td>Memeriksa daftar izin keluar dan detail izin berstatus diajukan beserta kontrol saksi Pengurus</td><td><span class='badge PASS'>PASS</span></td><td>Menampilkan 8 permohonan izin; detail DEMO-IZIN-0001 tampil dengan tombol Setujui aktif (true).</td></tr>
+<tr><td>TC015</td><td>Admin (Shared)</td><td>/santri/1, /riwayat/santri/1, /notifikasi</td><td>Memeriksa halaman bersama Detail Santri, Riwayat Santri, dan Notifikasi</td><td><span class='badge PASS'>PASS</span></td><td>Detail dan riwayat Santri Demo 01 termuat; pada tabel Nilai di /riwayat/santri/1 ditemukan 3 kolom skor terbungkus badge status (BUG-003).</td></tr>
+<tr><td>TC016</td><td>Admin</td><td>/dashboard/admin (390x844)</td><td>Memeriksa tata letak responsif mobile 390x844 dan drawer sidebar</td><td><span class='badge PASS'>PASS</span></td><td>Overflow horizontal: false; tombol hamburger tampil dan membuka drawer sidebar (true).</td></tr>
+<tr><td>TC017</td><td>Satpam</td><td>/dashboard/satpam</td><td>Login Satpam dan verifikasi dashboard Satpam</td><td><span class='badge PASS'>PASS</span></td><td>Dashboard Satpam tampil dengan 4 kartu metrik dan 5 menu sidebar Satpam.</td></tr>
+<tr><td>TC018</td><td>Satpam</td><td>/satpam/scan</td><td>Memeriksa antarmuka pemindai QR kamera dan fallback input manual kode QR (tanpa submit scan)</td><td><span class='badge PASS'>PASS</span></td><td>Kontainer #qr-reader, tombol kamera, dan form input manual [data-qr-form] tampil.</td></tr>
+<tr><td>TC019</td><td>Satpam</td><td>/satpam/cek-santri</td><td>Mencari santri pada halaman Cek Santri Satpam</td><td><span class='badge PASS'>PASS</span></td><td>Pencarian Santri Demo 01 menampilkan kartu hasil dengan NIS DEMO-000001 dan status keberadaan.</td></tr>
+<tr><td>TC020</td><td>Satpam</td><td>/satpam/absensi & /satpam/izin</td><td>Memeriksa daftar absensi (empty state) dan daftar izin keluar Satpam</td><td><span class='badge PASS'>PASS</span></td><td>Halaman absensi menampilkan empty state; daftar izin Satpam menampilkan 8 permohonan.</td></tr>
+<tr><td>TC021</td><td>Satpam</td><td>/dashboard/admin & GET /api/users</td><td>Memverifikasi penolakan akses lintas-role Satpam ke halaman & API Admin</td><td><span class='badge PASS'>PASS</span></td><td>GET /api/users mengembalikan HTTP 403; akses /dashboard/admin diarahkan ke http://localhost:8000/403.</td></tr>
+<tr><td>TC022</td><td>Guru</td><td>/dashboard/guru</td><td>Login Guru dan verifikasi 3 metrik dashboard Guru</td><td><span class='badge PASS'>PASS</span></td><td>Dashboard Guru tampil dengan metrik santri aktif, jumlah nilai saya, dan rata-rata nilai.</td></tr>
+<tr><td>TC023</td><td>Guru</td><td>/guru/santri</td><td>Memeriksa pemuatan awal daftar santri pada halaman Data Santri Guru</td><td><span class='badge FAIL'>FAIL</span></td><td>Pemuatan awal mengirim GET /api/items?search=&page=1&per_page=15 yang ditolak HTTP 422 ("Data yang dikirim tidak valid."); tabel tetap macet pada "Memuat data santri…".</td></tr>
+<tr><td>TC023B</td><td>Guru</td><td>/guru/nilai & /guru/nilai/form</td><td>Memeriksa daftar nilai dan form nilai untuk peran Guru</td><td><span class='badge PASS'>PASS</span></td><td>Menampilkan 15 baris nilai (aksi Ubah/Hapus hanya muncul pada nilai milik Guru login) serta form tambah nilai tampil normal.</td></tr>
+<tr><td>TC024</td><td>Guru</td><td>API /attendances, /payments, /items/1/history</td><td>Memverifikasi pembatasan akses Guru terhadap modul absensi, tagihan, dan riwayat santri</td><td><span class='badge PASS'>PASS</span></td><td>Status HTTP untuk Guru: attendances=403, payments=403, item history=403.</td></tr>
+<tr><td>TC025</td><td>Wali</td><td>/dashboard/wali</td><td>Login Wali Santri dan verifikasi ringkasan anak terhubung</td><td><span class='badge PASS'>PASS</span></td><td>Dashboard Wali tampil dengan 3 metrik dan daftar anak terhubung.</td></tr>
+<tr><td>TC026</td><td>Wali</td><td>/wali/anak, /wali/izin, /wali/izin/create</td><td>Memeriksa data anak terhubung (Santri Demo 01 & 13), daftar izin, dan form ajukan izin</td><td><span class='badge PASS'>PASS</span></td><td>Halaman Data Anak menampilkan Santri Demo 01 dan Santri Demo 13; daftar izin dan form ajukan izin tampil normal.</td></tr>
+<tr><td>TC027</td><td>Wali</td><td>/wali/tagihan</td><td>Memeriksa tampilan Tagihan Anak pada halaman Wali (kondisi DB demo: 0 tagihan)</td><td><span class='badge PASS'>PASS</span></td><td>Saat data kosong menampilkan "Belum ada tagihan untuk anak yang terhubung.". Catatan kode: renderPayments() di resources/js/pages/wali/tagihan/index.js belum meng-import createElement (berpotensi ReferenceError saat ada tagihan; dicatat sebagai BUG-005).</td></tr>
+<tr><td>TC028</td><td>Wali</td><td>/wali/nilai</td><td>Menampilkan daftar nilai anak pada halaman Nilai Wali Santri</td><td><span class='badge FAIL'>FAIL</span></td><td>Halaman menampilkan banner error "createElement is not defined" dan tabel tetap macet pada "Memuat nilai…".</td></tr>
+<tr><td>TC029</td><td>Wali 01</td><td>API /items/2, /transactions/2, /users</td><td>Memverifikasi isolasi data antar-Wali dan blokir endpoint Admin</td><td><span class='badge PASS'>PASS</span></td><td>Akses Wali 01 ke santri/izin Wali 02 mengembalikan 404 (otherItem=404, otherTx=404); akses /api/users mengembalikan 403.</td></tr>
+<tr><td>TC030</td><td>Wali 02</td><td>/wali/izin/2</td><td>Memverifikasi unduh dokumen izin PDF untuk izin berstatus disetujui (read-only GET)</td><td><span class='badge PASS'>PASS</span></td><td>Tombol Unduh dokumen PDF aktif; endpoint mengembalikan HTTP 200 (application/pdf).</td></tr>
+<tr><td>TC031</td><td>Wali / Satpam / Guru</td><td>/register</td><td>Submit registrasi akun baru & verifikasi binding NIS</td><td><span class='badge NOT_TESTED'>NOT TESTED</span></td><td>Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).</td></tr>
+<tr><td>TC032</td><td>Admin</td><td>/admin/pengguna</td><td>Ubah data user, aktivasi akun Satpam/Guru, dan hapus user</td><td><span class='badge NOT_TESTED'>NOT TESTED</span></td><td>Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).</td></tr>
+<tr><td>TC033</td><td>Admin</td><td>/admin/kategori</td><td>Tambah, ubah, dan hapus kategori</td><td><span class='badge NOT_TESTED'>NOT TESTED</span></td><td>Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).</td></tr>
+<tr><td>TC034</td><td>Admin</td><td>/admin/santri/create & edit</td><td>Simpan santri baru, ubah biodata, unggah foto JPG/PNG, soft delete santri</td><td><span class='badge NOT_TESTED'>NOT TESTED</span></td><td>Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).</td></tr>
+<tr><td>TC035</td><td>Satpam</td><td>/satpam/scan</td><td>Eksekusi scan QR keluar/masuk, validasi izin berlaku, dan hitung keterlambatan</td><td><span class='badge NOT_TESTED'>NOT TESTED</span></td><td>Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).</td></tr>
+<tr><td>TC036</td><td>Wali, Admin, Satpam</td><td>/wali/izin/create, /admin/izin/{id}, /satpam/izin/{id}</td><td>Ajukan izin baru, persetujuan/penolakan dua saksi, dan pembatalan izin</td><td><span class='badge NOT_TESTED'>NOT TESTED</span></td><td>Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).</td></tr>
+<tr><td>TC037</td><td>Admin</td><td>/admin/tagihan/form & /admin/tagihan</td><td>Buat/ubah/hapus tagihan dan aksi Catat lunas beserta update kategori tunggakan</td><td><span class='badge NOT_TESTED'>NOT TESTED</span></td><td>Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).</td></tr>
+<tr><td>TC038</td><td>Admin, Guru</td><td>/admin/nilai & /guru/nilai/form</td><td>Tambah, ubah, dan hapus nilai serta verifikasi kalkulasi ulang performa belajar</td><td><span class='badge NOT_TESTED'>NOT TESTED</span></td><td>Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).</td></tr>
+<tr><td>TC039</td><td>All Auth</td><td>/notifikasi</td><td>Tandai satu notifikasi dibaca dan Tandai semua dibaca</td><td><span class='badge NOT_TESTED'>NOT TESTED</span></td><td>Tidak dieksekusi karena cakupan pengujian disetujui dalam mode Read-Only (tanpa mutasi data database).</td></tr></tbody>
+</table>
+</body>
+</html>

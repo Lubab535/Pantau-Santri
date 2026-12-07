@@ -1,0 +1,248 @@
+{
+  "discoveredPages": [
+    {
+      "pageId": "P01",
+      "route": "/login",
+      "role": "Public",
+      "title": "Masuk - Pantau Santri",
+      "h1": "Selamat datang",
+      "screenshot": "project-discovery/screenshots/DISC_P01_LOGIN.png"
+    },
+    {
+      "pageId": "P02",
+      "route": "/register",
+      "role": "Public",
+      "title": "Daftar - Pantau Santri",
+      "h1": "Buat akun",
+      "screenshot": "project-discovery/screenshots/DISC_P02_REGISTER.png"
+    },
+    {
+      "pageId": "P03",
+      "route": "/dashboard/admin",
+      "role": "Admin",
+      "title": "Dashboard Pengurus - Pantau Santri",
+      "h1": "Dashboard",
+      "screenshot": "project-discovery/screenshots/DISC_P03_ADMIN_DASHBOARD.png"
+    },
+    {
+      "pageId": "P04",
+      "route": "/admin/pengguna",
+      "role": "Admin",
+      "title": "Pengguna - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P04_ADMIN_PENGGUNA.png"
+    },
+    {
+      "pageId": "P05",
+      "route": "/admin/kategori",
+      "role": "Admin",
+      "title": "Kategori - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P05_ADMIN_KATEGORI.png"
+    },
+    {
+      "pageId": "P06",
+      "route": "/admin/santri",
+      "role": "Admin",
+      "title": "Data Santri - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P06_ADMIN_SANTRI.png"
+    },
+    {
+      "pageId": "P07",
+      "route": "/admin/santri/create",
+      "role": "Admin",
+      "title": "Tambah Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P07_ADMIN_SANTRI_CREATE.png"
+    },
+    {
+      "pageId": "P08",
+      "route": "/admin/santri/{id}/edit",
+      "role": "Admin",
+      "title": "Ubah Data Santri - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P08_ADMIN_SANTRI_EDIT.png"
+    },
+    {
+      "pageId": "P09",
+      "route": "/admin/santri/{id}/kartu-qr",
+      "role": "Admin",
+      "title": "Kartu QR Santri - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P09_ADMIN_KARTU_QR.png"
+    },
+    {
+      "pageId": "P10",
+      "route": "/admin/nilai",
+      "role": "Admin",
+      "title": "Nilai Santri - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P10_ADMIN_NILAI.png"
+    },
+    {
+      "pageId": "P11",
+      "route": "/admin/tagihan",
+      "role": "Admin",
+      "title": "Tagihan",
+      "screenshot": "project-discovery/screenshots/DISC_P11_ADMIN_TAGIHAN.png"
+    },
+    {
+      "pageId": "P12",
+      "route": "/admin/tagihan/form",
+      "role": "Admin",
+      "title": "Form Tagihan - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P12_ADMIN_TAGIHAN_FORM.png"
+    },
+    {
+      "pageId": "P13",
+      "route": "/admin/izin",
+      "role": "Admin",
+      "title": "Izin Keluar",
+      "screenshot": "project-discovery/screenshots/DISC_P13_ADMIN_IZIN.png"
+    },
+    {
+      "pageId": "P14",
+      "route": "/admin/izin/{id}",
+      "role": "Admin",
+      "title": "Detail Izin - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P14_ADMIN_IZIN_DETAIL.png"
+    },
+    {
+      "pageId": "P15",
+      "route": "/santri/{id}",
+      "role": "Shared (Admin/Satpam/Guru/Wali)",
+      "title": "Detail Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P15_SHARED_SANTRI_DETAIL.png"
+    },
+    {
+      "pageId": "P16",
+      "route": "/riwayat/santri/{id}",
+      "role": "Shared (Admin/Satpam/Wali)",
+      "title": "Riwayat Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P16_SHARED_RIWAYAT.png"
+    },
+    {
+      "pageId": "P17",
+      "route": "/notifikasi",
+      "role": "Shared (All Auth)",
+      "title": "Notifikasi",
+      "screenshot": "project-discovery/screenshots/DISC_P17_SHARED_NOTIFIKASI.png"
+    },
+    {
+      "pageId": "P18",
+      "route": "/dashboard/satpam",
+      "role": "Satpam",
+      "title": "Dashboard Satpam - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P18_SATPAM_DASHBOARD.png"
+    },
+    {
+      "pageId": "P19",
+      "route": "/satpam/scan",
+      "role": "Satpam",
+      "title": "Pindai QR Santri - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P19_SATPAM_SCAN.png"
+    },
+    {
+      "pageId": "P20",
+      "route": "/satpam/cek-santri",
+      "role": "Satpam",
+      "title": "Cek Santri - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P20_SATPAM_CEK_SANTRI.png"
+    },
+    {
+      "pageId": "P21",
+      "route": "/satpam/absensi",
+      "role": "Satpam",
+      "title": "Absensi",
+      "screenshot": "project-discovery/screenshots/DISC_P21_SATPAM_ABSENSI.png"
+    },
+    {
+      "pageId": "P22",
+      "route": "/satpam/izin",
+      "role": "Satpam",
+      "title": "Permohonan Izin - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P22_SATPAM_IZIN.png"
+    },
+    {
+      "pageId": "P23",
+      "route": "/dashboard/guru",
+      "role": "Guru",
+      "title": "Dashboard Guru - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P23_GURU_DASHBOARD.png"
+    },
+    {
+      "pageId": "P24",
+      "route": "/guru/santri",
+      "role": "Guru",
+      "title": "Data Santri (Guru)",
+      "screenshot": "project-discovery/screenshots/DISC_P24_GURU_SANTRI.png"
+    },
+    {
+      "pageId": "P25",
+      "route": "/guru/nilai",
+      "role": "Guru",
+      "title": "Nilai (Guru)",
+      "screenshot": "project-discovery/screenshots/DISC_P25_GURU_NILAI.png"
+    },
+    {
+      "pageId": "P26",
+      "route": "/guru/nilai/form",
+      "role": "Guru",
+      "title": "Form Nilai (Guru)",
+      "screenshot": "project-discovery/screenshots/DISC_P26_GURU_NILAI_FORM.png"
+    },
+    {
+      "pageId": "P27",
+      "route": "/dashboard/wali",
+      "role": "Wali",
+      "title": "Dashboard Wali Santri - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P27_WALI_DASHBOARD.png"
+    },
+    {
+      "pageId": "P28",
+      "route": "/wali/anak",
+      "role": "Wali",
+      "title": "Data Anak",
+      "screenshot": "project-discovery/screenshots/DISC_P28_WALI_ANAK.png"
+    },
+    {
+      "pageId": "P29",
+      "route": "/wali/izin",
+      "role": "Wali",
+      "title": "Izin Keluar (Wali)",
+      "screenshot": "project-discovery/screenshots/DISC_P29_WALI_IZIN.png"
+    },
+    {
+      "pageId": "P30",
+      "route": "/wali/izin/create",
+      "role": "Wali",
+      "title": "Ajukan Izin",
+      "screenshot": "project-discovery/screenshots/DISC_P30_WALI_IZIN_CREATE.png"
+    },
+    {
+      "pageId": "P31",
+      "route": "/wali/tagihan",
+      "role": "Wali",
+      "title": "Tagihan Anak - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P32_WALI_TAGIHAN.png"
+    },
+    {
+      "pageId": "P32",
+      "route": "/wali/nilai",
+      "role": "Wali",
+      "title": "Nilai Anak - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P33_WALI_NILAI.png"
+    },
+    {
+      "pageId": "P33",
+      "route": "/wali/izin/{id}",
+      "role": "Wali",
+      "title": "Detail Izin - Pantau Santri",
+      "screenshot": "project-discovery/screenshots/DISC_P34_WALI_IZIN_DETAIL_DISETUJUI.png"
+    }
+  ],
+  "summary": {
+    "total": 40,
+    "executed": 31,
+    "passed": 28,
+    "failed": 3,
+    "blocked": 0,
+    "notTested": 9,
+    "passRate": 90.32
+  },
+  "bugsCount": 5
+}

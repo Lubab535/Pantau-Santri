@@ -1,0 +1,46 @@
+{
+  "projectName": "Pantau Santri",
+  "baseUrl": "http://localhost:8000",
+  "environment": "local (read-only scope)",
+  "browser": {
+    "engine": "chromium",
+    "channel": "chrome",
+    "headless": true,
+    "viewports": {
+      "desktop": { "width": 1280, "height": 800 },
+      "mobile": { "width": 390, "height": 844 }
+    }
+  },
+  "accounts": {
+    "admin": {
+      "emailEnv": "QA_ADMIN_EMAIL",
+      "passwordEnv": "QA_ADMIN_PASS",
+      "role": "admin"
+    },
+    "satpam": {
+      "emailEnv": "QA_SATPAM_EMAIL",
+      "passwordEnv": "QA_DEMO_PASS",
+      "role": "satpam"
+    },
+    "guru": {
+      "emailEnv": "QA_GURU_EMAIL",
+      "passwordEnv": "QA_DEMO_PASS",
+      "role": "guru"
+    },
+    "wali": {
+      "emailEnv": "QA_WALI_EMAIL",
+      "passwordEnv": "QA_DEMO_PASS",
+      "role": "wali"
+    },
+    "wali2": {
+      "emailEnv": "QA_WALI2_EMAIL",
+      "passwordEnv": "QA_DEMO_PASS",
+      "role": "wali"
+    }
+  },
+  "scope": {
+    "mode": "read-only",
+    "mutationsAllowed": false,
+    "notes": "Eksplorasi navigasi, validasi render UI, filter/pencarian GET, pengecekan otorisasi lintas-role, responsivitas desktop/mobile, serta observasi console/network error tanpa melakukan POST/PUT/PATCH/DELETE pada domain data."
+  }
+}

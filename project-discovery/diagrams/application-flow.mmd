@@ -1,0 +1,9 @@
+flowchart LR
+    A["1. Admin Kelola Master & Akun"] --> B["2. Wali Daftar dg NIS & Ajukan Izin"]
+    B --> C["3. Saksi Pengurus & Satpam Putuskan Izin"]
+    C --> D["4. Satpam Scan QR Keluar/Masuk"]
+    D --> E["5. Notifikasi Otomatis ke Wali"]
+    A --> F["6. Admin/Guru Catat Nilai -> Auto Performa"]
+    A --> G["7. Admin Buat Tagihan & Catat Lunas -> Auto Tunggakan"]
+    H["8. Laravel Scheduler (01:00)"] --> G
+    H --> C

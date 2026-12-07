@@ -1,0 +1,1397 @@
+{
+  "project_profile": {
+    "project_name": "Pantau Santri",
+    "application_type": "Sistem Informasi Manajemen Pesantren / Asrama Berbasis Web & REST API (Hybrid Blade + API-Driven SPA-like Client)",
+    "main_purpose": "Mengelola data santri asrama, absensi QR Code, perizinan keluar dua saksi, tagihan pembayaran, penilaian akademik, dan notifikasi berbasis peran.",
+    "target_users": [
+      "Admin / Pengurus",
+      "Satpam",
+      "Guru",
+      "Wali Santri"
+    ],
+    "non_account_entity": "Santri (tidak memiliki akun login; diidentifikasi melalui NIS dan Kartu QR berawalan PS-).",
+    "tech_stack": {
+      "backend": "PHP 8.5.13 (target composer ^8.3), Laravel ^13.17",
+      "database": "MySQL (pantausantri pada lingkungan lokal; SQLite tersedia di konfigurasi pengujian)",
+      "auth": "Laravel Sanctum ^4.0 (Bearer token disimpan pada window.localStorage)",
+      "frontend": "Blade Templates, Vite ^8.0.0, Tailwind CSS ^4.0.0, Alpine.js ^3.17.6, html5-qrcode ^2.3.8",
+      "packages": [
+        "barryvdh/laravel-dompdf ^3.1",
+        "simplesoftwareio/simple-qrcode ^4.2",
+        "darkaonline/l5-swagger ^12.0"
+      ]
+    },
+    "environment_observed": "http://localhost:8000 (APP_ENV=local, APP_DEBUG=true, DB_DATABASE=pantausantri)",
+    "discovery_date": "2026-12-07",
+    "discovery_limitations": [
+      "Lingkungan pengujian yang disetujui bersifat Read-Only sehingga fitur mutasi data (Create/Update/Delete, Scan QR, Approve/Reject/Cancel izin, Catat Lunas, Tandai Baca) diverifikasi melalui kode sumber dan pengujian baca, belum dieksekusi mutasi langsung pada DB lokal.",
+      "Database demo lokal memiliki 0 data pada tabel payments dan attendances sehingga skenario tampilan dengan isi data pada /admin/tagihan, /wali/tagihan, dan /satpam/absensi hanya mengamati empty state.",
+      "Ekstensi PHP pdo_sqlite tidak aktif pada PHP CLI lokal sehingga 64 dari 74 test PHPUnit mengalami error driver SQLite.",
+      "File storage/api-docs/api-docs.json belum digenerate (php artisan l5-swagger:generate belum dijalankan)."
+    ]
+  },
+  "pages": [
+    [
+      "P01",
+      "Halaman Masuk (Login)",
+      "/login (dan /)",
+      "Publik",
+      "MOD-AUTH",
+      "Publik",
+      "Form email & kata sandi, tautan Daftar",
+      "Verified",
+      "DISC_P01_LOGIN.png"
+    ],
+    [
+      "P02",
+      "Halaman Daftar (Register)",
+      "/register",
+      "Tautan Daftar",
+      "MOD-AUTH",
+      "Publik",
+      "Form nama, email, telepon, peran, NIS kondisional Wali, kata sandi",
+      "Verified",
+      "DISC_P02_REGISTER.png"
+    ],
+    [
+      "P03",
+      "Dashboard Admin",
+      "/dashboard/admin",
+      "Sidebar Admin",
+      "MOD-DASH",
+      "Admin",
+      "5 kartu metrik (Santri aktif, Akun tunggu, Izin tunggu, Tagihan belum lunas, Terlambat)",
+      "Verified",
+      "DISC_P03_ADMIN_DASHBOARD.png"
+    ],
+    [
+      "P04",
+      "Manajemen Pengguna",
+      "/admin/pengguna",
+      "Sidebar Admin",
+      "MOD-USER",
+      "Admin",
+      "Filter peran/status/cari, tabel user, paginasi, modal ubah, tombol Aktifkan & Hapus",
+      "Observed (Read)",
+      "DISC_P04_ADMIN_PENGGUNA.png"
+    ],
+    [
+      "P05",
+      "Manajemen Kategori",
+      "/admin/kategori",
+      "Sidebar Admin",
+      "MOD-CAT",
+      "Admin",
+      "Filter jenis/cari, tabel kategori & warna, modal Tambah/Ubah kategori",
+      "Observed (Read)",
+      "DISC_P05_ADMIN_KATEGORI.png"
+    ],
+    [
+      "P06",
+      "Daftar Santri (Admin)",
+      "/admin/santri",
+      "Sidebar Admin",
+      "MOD-SANTRI",
+      "Admin",
+      "Filter cari/status/tunggakan/performa/kamar, tombol Tambah Santri, aksi Ubah/QR/Riwayat/Hapus",
+      "Verified",
+      "DISC_P06_ADMIN_SANTRI.png"
+    ],
+    [
+      "P07",
+      "Tambah Santri",
+      "/admin/santri/create",
+      "Data Santri",
+      "MOD-SANTRI",
+      "Admin",
+      "Form biodata lengkap, pilih guru PIC, kategori awal, unggah foto opsional",
+      "Observed (Read)",
+      "DISC_P07_ADMIN_SANTRI_CREATE.png"
+    ],
+    [
+      "P08",
+      "Ubah Santri & Foto",
+      "/admin/santri/{id}/edit",
+      "Data Santri",
+      "MOD-SANTRI",
+      "Admin",
+      "Form edit biodata, tampilan kode QR, form unggah foto JPG/PNG maks 2 MB",
+      "Observed (Read)",
+      "DISC_P08_ADMIN_SANTRI_EDIT.png"
+    ],
+    [
+      "P09",
+      "Kartu QR Santri",
+      "/admin/santri/{id}/kartu-qr",
+      "Data Santri",
+      "MOD-SANTRI",
+      "Admin",
+      "Kartu Tanda Santri & tombol Cetak (TERKONFIRMASI BUG-001: macet Memuat…)",
+      "Verified (FAIL)",
+      "DISC_P09_ADMIN_KARTU_QR.png"
+    ],
+    [
+      "P10",
+      "Manajemen Nilai (Admin)",
+      "/admin/nilai",
+      "Sidebar Admin",
+      "MOD-NILAI",
+      "Admin",
+      "Filter santri/semester/mapel, tabel nilai (60 data), modal tambah/ubah nilai",
+      "Observed (Read)",
+      "DISC_P10_ADMIN_NILAI.png"
+    ],
+    [
+      "P11",
+      "Daftar Tagihan (Admin)",
+      "/admin/tagihan",
+      "Sidebar Admin",
+      "MOD-TAGIHAN",
+      "Admin",
+      "Filter cari/status/jatuh tempo, tabel tagihan, tombol Buat Tagihan, aksi Catat lunas",
+      "Observed (Empty)",
+      "DISC_P11_ADMIN_TAGIHAN.png"
+    ],
+    [
+      "P12",
+      "Form Tagihan (Admin)",
+      "/admin/tagihan/form",
+      "Tagihan",
+      "MOD-TAGIHAN",
+      "Admin",
+      "Form buat/ubah tagihan (santri, judul, nominal, jatuh tempo, catatan)",
+      "Observed (Read)",
+      "DISC_P12_ADMIN_TAGIHAN_FORM.png"
+    ],
+    [
+      "P13",
+      "Daftar Izin Keluar (Admin)",
+      "/admin/izin",
+      "Sidebar Admin",
+      "MOD-IZIN",
+      "Admin",
+      "Filter status/ID santri, tabel 8 izin dengan status & keputusan saksi Pengurus",
+      "Verified",
+      "DISC_P13_ADMIN_IZIN.png"
+    ],
+    [
+      "P14",
+      "Detail Izin (Admin)",
+      "/admin/izin/{id}",
+      "Izin Keluar Admin",
+      "MOD-IZIN",
+      "Admin",
+      "Rincian izin, keputusan 2 saksi, tombol Setujui & form Tolak saksi Pengurus",
+      "Observed (Read)",
+      "DISC_P14_ADMIN_IZIN_DETAIL.png"
+    ],
+    [
+      "P15",
+      "Detail Santri (Shared)",
+      "/santri/{id}",
+      "Daftar Santri",
+      "MOD-SHARED",
+      "Admin, Satpam, Guru, Wali*",
+      "Biodata lengkap santri, foto, kategori status/tunggakan/performa, tautan riwayat",
+      "Verified",
+      "DISC_P15_SHARED_SANTRI_DETAIL.png"
+    ],
+    [
+      "P16",
+      "Riwayat Santri (Shared)",
+      "/riwayat/santri/{id}",
+      "Detail Santri",
+      "MOD-SHARED",
+      "Admin, Satpam, Wali*",
+      "4 panel riwayat (absensi, izin, tagihan, nilai). Temuan BUG-003 pada badge skor nilai",
+      "Verified (Minor Bug)",
+      "DISC_P16_SHARED_RIWAYAT.png"
+    ],
+    [
+      "P17",
+      "Notifikasi (Shared)",
+      "/notifikasi",
+      "Navbar Kanan",
+      "MOD-SHARED",
+      "Semua Peran Terautentikasi",
+      "Filter baca/cari, tombol Tandai semua dibaca, daftar kartu notifikasi",
+      "Observed (Read)",
+      "DISC_P17_SHARED_NOTIFIKASI.png"
+    ],
+    [
+      "P18",
+      "Dashboard Satpam",
+      "/dashboard/satpam",
+      "Sidebar Satpam",
+      "MOD-DASH",
+      "Satpam",
+      "4 kartu metrik (Santri di dalam, Absensi hari ini, Saksi menunggu, Izin disetujui)",
+      "Verified",
+      "DISC_P18_SATPAM_DASHBOARD.png"
+    ],
+    [
+      "P19",
+      "Pindai QR (Satpam)",
+      "/satpam/scan",
+      "Sidebar Satpam",
+      "MOD-ABSENSI",
+      "Satpam",
+      "Area kamera html5-qrcode, tombol kamera, form fallback input manual QR, hasil scan",
+      "Observed (Read)",
+      "DISC_P19_SATPAM_SCAN.png"
+    ],
+    [
+      "P20",
+      "Cek Status Santri (Satpam)",
+      "/satpam/cek-santri",
+      "Sidebar Satpam",
+      "MOD-SANTRI",
+      "Satpam",
+      "Form cari Nama/NIS, grid kartu status keberadaan santri berpaginasi",
+      "Verified",
+      "DISC_P20_SATPAM_CEK_SANTRI.png"
+    ],
+    [
+      "P21",
+      "Daftar Absensi (Satpam)",
+      "/satpam/absensi",
+      "Sidebar Satpam",
+      "MOD-ABSENSI",
+      "Satpam",
+      "Filter tanggal, ID santri, status keterlambatan, tabel riwayat scan",
+      "Observed (Empty)",
+      "DISC_P21_SATPAM_ABSENSI.png"
+    ],
+    [
+      "P22",
+      "Daftar Izin (Satpam)",
+      "/satpam/izin",
+      "Sidebar Satpam",
+      "MOD-IZIN",
+      "Satpam",
+      "Filter status izin, tabel 8 izin & status saksi Satpam",
+      "Verified",
+      "DISC_P22_SATPAM_IZIN.png"
+    ],
+    [
+      "P23",
+      "Detail Izin (Satpam)",
+      "/satpam/izin/{id}",
+      "Izin Keluar Satpam",
+      "MOD-IZIN",
+      "Satpam",
+      "Rincian izin, keputusan 2 saksi, kontrol keputusan saksi Satpam",
+      "Documented",
+      "—"
+    ],
+    [
+      "P24",
+      "Dashboard Guru",
+      "/dashboard/guru",
+      "Sidebar Guru",
+      "MOD-DASH",
+      "Guru",
+      "3 kartu metrik (Santri aktif, Nilai saya, Rata-rata nilai)",
+      "Verified",
+      "DISC_P23_GURU_DASHBOARD.png"
+    ],
+    [
+      "P25",
+      "Data Santri (Guru)",
+      "/guru/santri",
+      "Sidebar Guru",
+      "MOD-SANTRI",
+      "Guru",
+      "Pencarian santri, tabel santri (TERKONFIRMASI BUG-004: HTTP 422 pada load awal)",
+      "Verified (FAIL)",
+      "DISC_P24_GURU_SANTRI.png"
+    ],
+    [
+      "P26",
+      "Daftar Nilai (Guru)",
+      "/guru/nilai",
+      "Sidebar Guru",
+      "MOD-NILAI",
+      "Guru",
+      "Filter cari/semester/mapel, tabel nilai (Ubah/Hapus hanya pada nilai milik Guru login)",
+      "Verified",
+      "DISC_P25_GURU_NILAI.png"
+    ],
+    [
+      "P27",
+      "Form Nilai (Guru)",
+      "/guru/nilai/form",
+      "Nilai Guru",
+      "MOD-NILAI",
+      "Guru",
+      "Form tambah/ubah nilai santri (santri, mapel, jenis penilaian, semester, skor, catatan)",
+      "Observed (Read)",
+      "DISC_P26_GURU_NILAI_FORM.png"
+    ],
+    [
+      "P28",
+      "Dashboard Wali",
+      "/dashboard/wali",
+      "Sidebar Wali",
+      "MOD-DASH",
+      "Wali Santri",
+      "3 kartu metrik + kartu status anak terhubung",
+      "Verified",
+      "DISC_P27_WALI_DASHBOARD.png"
+    ],
+    [
+      "P29",
+      "Data Anak (Wali)",
+      "/wali/anak",
+      "Sidebar Wali",
+      "MOD-SANTRI",
+      "Wali Santri",
+      "Kartu profil lengkap anak terhubung (NIS, status, kamar, tunggakan, performa)",
+      "Verified",
+      "DISC_P28_WALI_ANAK.png"
+    ],
+    [
+      "P30",
+      "Daftar Izin (Wali)",
+      "/wali/izin",
+      "Sidebar Wali",
+      "MOD-IZIN",
+      "Wali Santri",
+      "Filter status, tombol Ajukan Izin, tabel izin anak & tombol Batalkan (status diajukan)",
+      "Verified",
+      "DISC_P29_WALI_IZIN.png"
+    ],
+    [
+      "P31",
+      "Ajukan Izin (Wali)",
+      "/wali/izin/create",
+      "Izin Keluar Wali",
+      "MOD-IZIN",
+      "Wali Santri",
+      "Form pilih anak, alasan, waktu keluar, waktu kembali",
+      "Observed (Read)",
+      "DISC_P30_WALI_IZIN_CREATE.png"
+    ],
+    [
+      "P32",
+      "Detail Izin (Wali)",
+      "/wali/izin/{id}",
+      "Izin Keluar Wali",
+      "MOD-IZIN",
+      "Wali Santri",
+      "Rincian izin, tombol Unduh dokumen PDF (aktif saat disetujui) & Batalkan (diajukan)",
+      "Verified",
+      "DISC_P34_WALI_IZIN_DETAIL_DISETUJUI.png"
+    ],
+    [
+      "P33",
+      "Tagihan Anak (Wali)",
+      "/wali/tagihan",
+      "Sidebar Wali",
+      "MOD-TAGIHAN",
+      "Wali Santri",
+      "Filter cari/status/tanggal, tabel tagihan (BUG-005 risiko ReferenceError saat ada data)",
+      "Observed (Empty)",
+      "DISC_P32_WALI_TAGIHAN.png"
+    ],
+    [
+      "P34",
+      "Nilai Anak (Wali)",
+      "/wali/nilai",
+      "Sidebar Wali",
+      "MOD-NILAI",
+      "Wali Santri",
+      "Filter cari/semester/mapel, tabel nilai (TERKONFIRMASI BUG-002: ReferenceError createElement)",
+      "Verified (FAIL)",
+      "DISC_P33_WALI_NILAI.png"
+    ],
+    [
+      "P35",
+      "Halaman Error (401/403/404/500)",
+      "/401, /403, /404, /500",
+      "Guard / HTTP",
+      "MOD-SHARED",
+      "Publik",
+      "Kartu informasi error tanpa shell sidebar beserta tombol kembali ke /login",
+      "Verified",
+      "DISC_P31_ERROR_403.png"
+    ]
+  ],
+  "features": [
+    [
+      "FEAT-AUTH-01",
+      "Registrasi Akun & Binding NIS Wali",
+      "MOD-AUTH",
+      "P02",
+      "Publik (Wali, Satpam, Guru)",
+      "POST /api/auth/register; Wali wajib NIS santri aktif belum terhubung & langsung aktif; Satpam/Guru nonaktif menunggu Admin",
+      "Documented",
+      "Documented"
+    ],
+    [
+      "FEAT-AUTH-02",
+      "Login & Token Sanctum + Throttle",
+      "MOD-AUTH",
+      "P01",
+      "Semua Role",
+      "POST /api/auth/login (maks 5x/menit per email+IP), menolak akun nonaktif (403) dan kredensial salah (401)",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-AUTH-03",
+      "Session Guard Frontend & Logout",
+      "MOD-AUTH",
+      "P03-P34",
+      "Semua Role",
+      "Token di localStorage; app.js cek /api/auth/me dan role body.dataset.role; logout hapus token",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-USER-01",
+      "Daftar & Filter Pengguna",
+      "MOD-USER",
+      "P04",
+      "Admin",
+      "GET /api/users dengan filter search, role, is_active & paginasi",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-USER-02",
+      "Ubah, Aktivasi, & Hapus Pengguna",
+      "MOD-USER",
+      "P04",
+      "Admin",
+      "PUT /api/users/{id}, PATCH /activate, DELETE /users/{id} (menolak hapus diri sendiri/berelasi)",
+      "Documented",
+      "Documented"
+    ],
+    [
+      "FEAT-CAT-01",
+      "Daftar & Filter Kategori",
+      "MOD-CAT",
+      "P05",
+      "Semua Role (UI Admin)",
+      "GET /api/categories dengan filter type & search",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-CAT-02",
+      "CRUD Kategori",
+      "MOD-CAT",
+      "P05",
+      "Admin",
+      "POST/PUT/DELETE /api/categories; menolak ubah type atau hapus jika dipakai santri (409)",
+      "Documented",
+      "Documented"
+    ],
+    [
+      "FEAT-SANTRI-01",
+      "Daftar, Pencarian & Filter Santri (Admin)",
+      "MOD-SANTRI",
+      "P06",
+      "Admin",
+      "GET /api/items dengan search nama/NIS, filter kategori/kamar & paginasi",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-SANTRI-02",
+      "Form Biodata & Foto Santri",
+      "MOD-SANTRI",
+      "P07, P08",
+      "Admin",
+      "Hidrasi form edit santri, pilih guru PIC & kategori, preview foto",
+      "Observed",
+      "Observed"
+    ],
+    [
+      "FEAT-SANTRI-03",
+      "Simpan, Ubah, Foto & Soft Delete Santri",
+      "MOD-SANTRI",
+      "P07, P08",
+      "Admin",
+      "POST/PUT /api/items (auto QR PS- 64 char), POST /photo (JPG/PNG <=2MB), DELETE soft delete",
+      "Documented",
+      "Documented"
+    ],
+    [
+      "FEAT-SANTRI-04",
+      "Kartu QR Santri & Cetak",
+      "MOD-SANTRI",
+      "P09",
+      "Admin",
+      "Menampilkan kartu biodata + gambar QR dari GET /api/items/{id}/qr (GAGAL di UI: BUG-001)",
+      "Verified (FAIL)",
+      "Verified"
+    ],
+    [
+      "FEAT-SANTRI-05",
+      "Cek Status Santri (Satpam)",
+      "MOD-SANTRI",
+      "P20",
+      "Satpam",
+      "Pencarian santri berdasarkan nama atau NIS untuk melihat status keberadaan & kamar",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-SANTRI-06",
+      "Daftar Santri (Guru)",
+      "MOD-SANTRI",
+      "P25",
+      "Guru",
+      "Daftar santri untuk Guru (GAGAL muat awal karena ?search= kosong ditolak 422: BUG-004)",
+      "Verified (FAIL)",
+      "Verified"
+    ],
+    [
+      "FEAT-SANTRI-07",
+      "Profil Anak Terhubung (Wali)",
+      "MOD-SANTRI",
+      "P29",
+      "Wali",
+      "Menampilkan biodata, status, tunggakan, performa hanya untuk anak dengan wali_id cocok",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-ABSEN-01",
+      "Antarmuka Scan QR & Daftar Absensi",
+      "MOD-ABSENSI",
+      "P19, P21",
+      "Satpam",
+      "Kamera html5-qrcode + fallback form manual + daftar riwayat absensi berfilter",
+      "Observed",
+      "Observed"
+    ],
+    [
+      "FEAT-ABSEN-02",
+      "Proses Scan QR Keluar/Masuk & Keterlambatan",
+      "MOD-ABSENSI",
+      "P19",
+      "Satpam",
+      "POST /api/attendances/scan dalam DB transaction: keluar butuh izin disetujui; masuk hitung late_minutes",
+      "Documented",
+      "Documented"
+    ],
+    [
+      "FEAT-IZIN-01",
+      "Daftar Izin & Form Pengajuan Izin (Wali)",
+      "MOD-IZIN",
+      "P30, P31",
+      "Wali",
+      "Daftar izin anak terhubung & form pengajuan izin keluar",
+      "Observed",
+      "Observed"
+    ],
+    [
+      "FEAT-IZIN-02",
+      "Daftar & Detail Izin Saksi Pengurus (Admin)",
+      "MOD-IZIN",
+      "P13, P14",
+      "Admin",
+      "Daftar semua izin & panel keputusan saksi Pengurus",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-IZIN-03",
+      "Daftar & Detail Izin Saksi Satpam",
+      "MOD-IZIN",
+      "P22, P23",
+      "Satpam",
+      "Daftar semua izin & panel keputusan saksi Satpam",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-IZIN-04",
+      "Unduh Dokumen Izin PDF",
+      "MOD-IZIN",
+      "P32",
+      "Wali (dan API Admin/Satpam)",
+      "GET /api/transactions/{id}/document menghasilkan application/pdf saat status disetujui",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-IZIN-05",
+      "Alur Persetujuan 2 Saksi & Pembatalan",
+      "MOD-IZIN",
+      "P14, P23, P32",
+      "Wali, Admin, Satpam",
+      "Setuju perlu 2 saksi (pengurus+satpam); 1 tolak -> ditolak; Wali batal saat diajukan",
+      "Documented",
+      "Documented"
+    ],
+    [
+      "FEAT-TAGIHAN-01",
+      "Daftar & Form Tagihan (Admin)",
+      "MOD-TAGIHAN",
+      "P11, P12",
+      "Admin",
+      "Tampilan daftar tagihan & form input tagihan",
+      "Observed",
+      "Observed"
+    ],
+    [
+      "FEAT-TAGIHAN-02",
+      "Daftar Tagihan Anak (Wali)",
+      "MOD-TAGIHAN",
+      "P33",
+      "Wali",
+      "Empty state tampil; BUG-005 berisiko ReferenceError saat ada data tagihan",
+      "Observed (Risk)",
+      "Verified"
+    ],
+    [
+      "FEAT-TAGIHAN-03",
+      "CRUD Tagihan, Catat Lunas & Scheduler",
+      "MOD-TAGIHAN",
+      "P11, P12",
+      "Admin, Sistem",
+      "Catat lunas update tunggakan_category_id & notifikasi; Scheduler 01:00 tandai terlambat & pengingat",
+      "Documented",
+      "Documented"
+    ],
+    [
+      "FEAT-NILAI-01",
+      "Daftar Nilai & Modal Tambah Nilai (Admin)",
+      "MOD-NILAI",
+      "P10",
+      "Admin",
+      "Menampilkan 60 data nilai terpaginasi dengan filter santri/semester/mapel",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-NILAI-02",
+      "Daftar & Form Nilai (Guru)",
+      "MOD-NILAI",
+      "P26, P27",
+      "Guru",
+      "Guru melihat nilai dan hanya melihat tombol Ubah/Hapus pada nilai yang dibuatnya sendiri",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-NILAI-03",
+      "Daftar Nilai Anak (Wali)",
+      "MOD-NILAI",
+      "P34",
+      "Wali",
+      "Menampilkan nilai akademik anak (GAGAL di UI akibat ReferenceError createElement: BUG-002)",
+      "Verified (FAIL)",
+      "Verified"
+    ],
+    [
+      "FEAT-NILAI-04",
+      "CRUD Nilai & Hitung Kategori Performa",
+      "MOD-NILAI",
+      "P10, P26, P27",
+      "Admin, Guru",
+      "Simpan/ubah/hapus nilai otomatis menghitung ulang rata-rata ke performa_belajar",
+      "Documented",
+      "Documented"
+    ],
+    [
+      "FEAT-SHARED-01",
+      "Detail & Riwayat Santri",
+      "MOD-SHARED",
+      "P15, P16",
+      "Admin, Satpam, Guru*, Wali*",
+      "Detail biodata + 10 riwayat terbaru per modul (Temuan BUG-003 badge skor di tabel nilai)",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-SHARED-02",
+      "Daftar & Filter Notifikasi",
+      "MOD-SHARED",
+      "P17",
+      "Semua Role Terautentikasi",
+      "Daftar notifikasi milik user dengan filter baca/cari",
+      "Observed",
+      "Observed"
+    ],
+    [
+      "FEAT-SHARED-03",
+      "Tandai Notifikasi Dibaca",
+      "MOD-SHARED",
+      "P17",
+      "Semua Role Terautentikasi",
+      "PATCH /notifications/{id}/read & /read-all",
+      "Documented",
+      "Documented"
+    ],
+    [
+      "FEAT-AUTHZ-01",
+      "Otorisasi & Isolasi Data Lintas-Peran",
+      "MOD-AUTHZ",
+      "Semua",
+      "Satpam, Guru, Wali",
+      "EnsureRole, Policy, dan denyAsNotFound (404 untuk aset wali lain, 403 lintas-peran)",
+      "Verified",
+      "Verified"
+    ],
+    [
+      "FEAT-UI-01",
+      "Responsivitas Mobile & Drawer Navigasi",
+      "MOD-UI",
+      "P03+",
+      "Semua Role",
+      "Layout 390x844 tanpa horizontal overflow + tombol hamburger drawer",
+      "Verified",
+      "Verified"
+    ]
+  ],
+  "rbac_matrix": [
+    [
+      "Users",
+      "Lihat, Ubah, Aktivasi, Hapus",
+      "Allowed",
+      "Denied (403)",
+      "Denied (403)",
+      "Denied (403)",
+      "routes/api.php role:admin"
+    ],
+    [
+      "Categories",
+      "Lihat daftar & detail",
+      "Allowed",
+      "Allowed",
+      "Allowed",
+      "Allowed",
+      "CategoryPolicy::viewAny/view"
+    ],
+    [
+      "Categories",
+      "Tambah, Ubah, Hapus",
+      "Allowed",
+      "Denied (403)",
+      "Denied (403)",
+      "Denied (403)",
+      "CategoryPolicy::create/update/delete"
+    ],
+    [
+      "Items (Santri)",
+      "Lihat daftar & detail",
+      "Allowed (Semua)",
+      "Allowed (Semua)",
+      "Allowed (Semua)",
+      "Allowed (Hanya anak sendiri; lain 404)",
+      "ItemPolicy & ItemController::index"
+    ],
+    [
+      "Items (Santri)",
+      "Tambah, Ubah, Upload Foto, Hapus, QR",
+      "Allowed",
+      "Denied (403)",
+      "Denied (403)",
+      "Denied (403)",
+      "ItemPolicy & UploadItemPhotoRequest"
+    ],
+    [
+      "Items (Santri)",
+      "Lihat Riwayat (/history)",
+      "Allowed",
+      "Allowed",
+      "Denied (403)",
+      "Allowed (Hanya anak sendiri; lain 404)",
+      "ItemPolicy::viewHistory"
+    ],
+    [
+      "Attendances",
+      "Scan QR (/attendances/scan)",
+      "Denied (403)",
+      "Allowed",
+      "Denied (403)",
+      "Denied (403)",
+      "ScanAttendanceRequest::authorize"
+    ],
+    [
+      "Attendances",
+      "Lihat Daftar Absensi",
+      "Allowed",
+      "Allowed",
+      "Denied (403)",
+      "Denied (403)",
+      "IndexAttendanceRequest::authorize"
+    ],
+    [
+      "Transactions (Izin)",
+      "Ajukan Izin & Batalkan (diajukan)",
+      "Denied (403)",
+      "Denied (403)",
+      "Denied (403)",
+      "Allowed (Anak sendiri)",
+      "TransactionPolicy::create/cancel"
+    ],
+    [
+      "Transactions (Izin)",
+      "Lihat Daftar & Detail Izin",
+      "Allowed",
+      "Allowed",
+      "Denied (403)",
+      "Allowed (Anak sendiri; lain 404)",
+      "TransactionPolicy::viewAny/view"
+    ],
+    [
+      "Transactions (Izin)",
+      "Setujui / Tolak Saksi",
+      "Allowed (Saksi Pengurus)",
+      "Allowed (Saksi Satpam)",
+      "Denied (403)",
+      "Denied (403)",
+      "TransactionPolicy::approve/reject"
+    ],
+    [
+      "Transactions (Izin)",
+      "Unduh Dokumen PDF (disetujui)",
+      "Allowed",
+      "Allowed",
+      "Denied (403)",
+      "Allowed (Anak sendiri; lain 404)",
+      "TransactionPolicy::document"
+    ],
+    [
+      "Payments (Tagihan)",
+      "Lihat Daftar & Detail Tagihan",
+      "Allowed",
+      "Denied (403)",
+      "Denied (403)",
+      "Allowed (Anak sendiri; lain 404)",
+      "PaymentPolicy::viewAny/view"
+    ],
+    [
+      "Payments (Tagihan)",
+      "Buat, Ubah, Hapus, Catat Lunas",
+      "Allowed",
+      "Denied (403)",
+      "Denied (403)",
+      "Denied (403)",
+      "PaymentPolicy::create/update/delete/pay"
+    ],
+    [
+      "Grades (Nilai)",
+      "Lihat Daftar & Detail Nilai",
+      "Allowed",
+      "Denied (403)",
+      "Allowed",
+      "Allowed (Anak sendiri; lain 404)",
+      "GradePolicy::viewAny/view"
+    ],
+    [
+      "Grades (Nilai)",
+      "Tambah Nilai",
+      "Allowed (pilih teacher_id)",
+      "Denied (403)",
+      "Allowed (auto teacher_id sendiri)",
+      "Denied (403)",
+      "GradePolicy::create & StoreGradeRequest"
+    ],
+    [
+      "Grades (Nilai)",
+      "Ubah & Hapus Nilai",
+      "Allowed (Semua)",
+      "Denied (403)",
+      "Allowed (Hanya milik sendiri)",
+      "Denied (403)",
+      "GradePolicy::update/delete"
+    ],
+    [
+      "Notifications",
+      "Lihat & Tandai Baca Milik Sendiri",
+      "Allowed",
+      "Allowed",
+      "Allowed",
+      "Allowed",
+      "NotificationPolicy"
+    ]
+  ],
+  "data_dictionary": [
+    [
+      "users",
+      "id, name(100), email(150 UQ), phone(20 NULL), password, role(enum: admin/satpam/guru/wali), is_active(bool)",
+      "Akun pengguna; satpam/guru register is_active=false; wali langsung true"
+    ],
+    [
+      "categories",
+      "id, name(100), type(enum: status_keberadaan/tunggakan/performa_belajar), description(255 NULL), color(20 NULL)",
+      "Unique (type, name); restrictOnDelete dari items"
+    ],
+    [
+      "items",
+      "id, nis(20 UQ), name(100), gender(L/P), birth_date, room(50), photo, qr_code(64 UQ), father_name, mother_name, parent_phone, address, wali_id(FK), pic_id(FK), status_category_id(FK), tunggakan_category_id(FK), performa_category_id(FK NULL), is_active, deleted_at",
+      "Data santri; QR otomatis PS- + 61 char; mendukung soft delete"
+    ],
+    [
+      "transactions",
+      "id, permission_number(30 UQ), item_id(FK), requested_by(FK), reason, leave_date, return_date, status(enum 7 state), reject_reason(255 NULL), decided_at",
+      "Permohonan izin keluar; permission_number format IZN/YYYY/000id"
+    ],
+    [
+      "transaction_details",
+      "id, transaction_id(FK cascade), witness_role(pengurus/satpam), witness_id(FK NULL), decision(menunggu/setuju/tolak), note, decided_at",
+      "Unique (transaction_id, witness_role); 2 baris per izin"
+    ],
+    [
+      "attendances",
+      "id, item_id(FK), scanned_by(FK), transaction_id(FK NULL), direction(masuk/keluar), scanned_at, is_late(bool), late_minutes(uint), note",
+      "Catatan scan QR masuk/keluar oleh Satpam"
+    ],
+    [
+      "payments",
+      "id, item_id(FK), title(100), amount(decimal 12,2), due_date, paid_at(NULL), status(belum_bayar/terlambat/lunas), recorded_by(FK NULL), note",
+      "Tagihan santri; memicu kalkulasi ulang tunggakan_category_id"
+    ],
+    [
+      "grades",
+      "id, item_id(FK), teacher_id(FK), subject(100), assessment(50), semester(20), score(decimal 5,2), notes(255 NULL)",
+      "Penilaian akademik; rata-rata memicu update performa_category_id"
+    ],
+    [
+      "notifications",
+      "id, user_id(FK cascade), item_id(FK nullOnDelete), type(enum 4 jenis), title(150), message, is_read(bool), read_at(NULL)",
+      "Notifikasi per pengguna dari scan, izin, pembayaran, dan scheduler"
+    ]
+  ],
+  "api_catalogue": [
+    [
+      "POST",
+      "/api/auth/register",
+      "Publik",
+      "Daftar akun wali/satpam/guru; wali wajib NIS aktif belum terhubung",
+      "201, 422"
+    ],
+    [
+      "POST",
+      "/api/auth/login",
+      "Publik (throttle:5/m)",
+      "Login & terbitkan Bearer token Sanctum",
+      "200, 401, 403, 422, 429"
+    ],
+    [
+      "POST",
+      "/api/auth/logout",
+      "auth:sanctum",
+      "Cabut token akses saat ini",
+      "200, 401"
+    ],
+    [
+      "GET",
+      "/api/auth/me",
+      "auth:sanctum",
+      "Ambil profil user terautentikasi",
+      "200, 401"
+    ],
+    [
+      "GET",
+      "/api/dashboard",
+      "auth:sanctum",
+      "Metrik ringkasan sesuai role",
+      "200, 401"
+    ],
+    [
+      "GET/PUT/PATCH/DELETE",
+      "/api/users, /{id}, /{id}/activate",
+      "auth:sanctum + role:admin",
+      "Daftar, ubah, aktifkan, hapus akun",
+      "200, 401, 403, 409, 422"
+    ],
+    [
+      "GET/POST/PUT/DELETE",
+      "/api/categories, /{id}",
+      "auth:sanctum + CategoryPolicy",
+      "Kelola kategori domain",
+      "200, 201, 403, 409, 422"
+    ],
+    [
+      "GET/POST/PUT/DELETE",
+      "/api/items, /{id}, /photo, /qr, /history",
+      "auth:sanctum + ItemPolicy",
+      "Kelola santri, foto, QR card, riwayat",
+      "200, 201, 403, 404, 422"
+    ],
+    [
+      "POST/GET",
+      "/api/attendances/scan, /api/attendances",
+      "auth:sanctum + Request Auth",
+      "Scan QR Satpam & daftar absensi",
+      "200, 201, 403, 404, 422"
+    ],
+    [
+      "GET/POST/PATCH",
+      "/api/transactions, /{id}, /approve, /reject, /cancel, /document",
+      "auth:sanctum + TransactionPolicy",
+      "Izin keluar 2 saksi & unduh PDF",
+      "200, 201, 403, 404, 422"
+    ],
+    [
+      "GET/POST/PUT/DELETE/PATCH",
+      "/api/payments, /{id}, /{id}/pay",
+      "auth:sanctum + PaymentPolicy",
+      "Kelola tagihan & catat lunas",
+      "200, 201, 403, 404, 422"
+    ],
+    [
+      "GET/POST/PUT/DELETE",
+      "/api/grades, /{id}",
+      "auth:sanctum + GradePolicy",
+      "Kelola nilai & auto performa",
+      "200, 201, 403, 404, 422"
+    ],
+    [
+      "GET/PATCH",
+      "/api/notifications, /read-all, /{id}/read",
+      "auth:sanctum + NotificationPolicy",
+      "Daftar notifikasi & tandai dibaca",
+      "200, 403, 404"
+    ]
+  ],
+  "qa_requirements": [
+    [
+      "REQ-AUTH-01",
+      "FEAT-AUTH-01",
+      "MOD-AUTH",
+      "Critical",
+      "Validasi pendaftaran role, binding NIS unik untuk Wali, dan status pending Satpam/Guru",
+      "Functional, Validation",
+      "Daftar Wali valid; tolak admin/NIS ganda/tidak aktif"
+    ],
+    [
+      "REQ-AUTH-02",
+      "FEAT-AUTH-02",
+      "MOD-AUTH",
+      "Critical",
+      "Autentikasi login, penolakan akun nonaktif (403), dan pembatasan throttle (429)",
+      "Functional, Security",
+      "Login sukses per role; login salah 401; akun nonaktif 403"
+    ],
+    [
+      "REQ-AUTHZ-01",
+      "FEAT-AUTHZ-01",
+      "MOD-AUTHZ",
+      "Critical",
+      "Penegakan otorisasi RBAC API, frontend role guard, dan isolasi data antar-Wali (404/403)",
+      "Authorization, Security",
+      "Akses sah 200; lintas-role 403; anak wali lain 404"
+    ],
+    [
+      "REQ-SANTRI-01",
+      "FEAT-SANTRI-01..07",
+      "MOD-SANTRI",
+      "High",
+      "CRUD santri, auto QR PS-, foto <=2MB, tampilan Kartu QR, dan daftar santri Guru/Wali",
+      "Functional, UI, Upload",
+      "List & search 200; deteksi bug kartu QR & 422 guru/santri"
+    ],
+    [
+      "REQ-ABSEN-01",
+      "FEAT-ABSEN-01..02",
+      "MOD-ABSENSI",
+      "Critical",
+      "Scan QR keluar butuh izin disetujui; masuk hitung keterlambatan dalam transaksi atomik",
+      "Workflow, Transaction",
+      "Tampilan scan siap; uji mutasi ditandai NOT TESTED (read-only)"
+    ],
+    [
+      "REQ-IZIN-01",
+      "FEAT-IZIN-01..05",
+      "MOD-IZIN",
+      "Critical",
+      "Alur izin dua saksi (Pengurus & Satpam), pembatalan, dan unduh PDF saat disetujui",
+      "Workflow, Integration (PDF)",
+      "Unduh PDF izin disetujui 200; mutasi saksi NOT TESTED"
+    ],
+    [
+      "REQ-TAGIHAN-01",
+      "FEAT-TAGIHAN-01..03",
+      "MOD-TAGIHAN",
+      "High",
+      "Tagihan Admin/Wali, aksi Catat lunas, update status tunggakan, dan scheduler pengingat",
+      "Functional, UI, Scheduler",
+      "Empty state & form tampil; identifikasi risiko BUG-005 pada Wali"
+    ],
+    [
+      "REQ-NILAI-01",
+      "FEAT-NILAI-01..04",
+      "MOD-NILAI",
+      "High",
+      "Pencatatan nilai Admin/Guru, batas edit Guru pemilik, tampilan Wali, dan auto performa",
+      "Functional, UI, AuthZ",
+      "Admin & Guru tampil; deteksi BUG-002 gagal render pada /wali/nilai"
+    ],
+    [
+      "REQ-SHARED-01",
+      "FEAT-SHARED-01..04",
+      "MOD-SHARED",
+      "Medium",
+      "Halaman detail/riwayat santri, notifikasi, halaman error statis, dan Swagger",
+      "UI, Compatibility",
+      "Render detail/riwayat/error; deteksi BUG-003 badge skor & Swagger"
+    ],
+    [
+      "REQ-UI-01",
+      "FEAT-UI-01",
+      "MOD-UI",
+      "Medium",
+      "Responsivitas layout desktop (1280x800) dan mobile (390x844) beserta drawer navigasi",
+      "UI, Responsive",
+      "Tanpa overflow horizontal & drawer berfungsi"
+    ]
+  ],
+  "browser_observed_summary": {
+    "discoveredPages": [
+      {
+        "pageId": "P01",
+        "route": "/login",
+        "role": "Public",
+        "title": "Masuk - Pantau Santri",
+        "h1": "Selamat datang",
+        "screenshot": "project-discovery/screenshots/DISC_P01_LOGIN.png"
+      },
+      {
+        "pageId": "P02",
+        "route": "/register",
+        "role": "Public",
+        "title": "Daftar - Pantau Santri",
+        "h1": "Buat akun",
+        "screenshot": "project-discovery/screenshots/DISC_P02_REGISTER.png"
+      },
+      {
+        "pageId": "P03",
+        "route": "/dashboard/admin",
+        "role": "Admin",
+        "title": "Dashboard Pengurus - Pantau Santri",
+        "h1": "Dashboard",
+        "screenshot": "project-discovery/screenshots/DISC_P03_ADMIN_DASHBOARD.png"
+      },
+      {
+        "pageId": "P04",
+        "route": "/admin/pengguna",
+        "role": "Admin",
+        "title": "Pengguna - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P04_ADMIN_PENGGUNA.png"
+      },
+      {
+        "pageId": "P05",
+        "route": "/admin/kategori",
+        "role": "Admin",
+        "title": "Kategori - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P05_ADMIN_KATEGORI.png"
+      },
+      {
+        "pageId": "P06",
+        "route": "/admin/santri",
+        "role": "Admin",
+        "title": "Data Santri - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P06_ADMIN_SANTRI.png"
+      },
+      {
+        "pageId": "P07",
+        "route": "/admin/santri/create",
+        "role": "Admin",
+        "title": "Tambah Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P07_ADMIN_SANTRI_CREATE.png"
+      },
+      {
+        "pageId": "P08",
+        "route": "/admin/santri/{id}/edit",
+        "role": "Admin",
+        "title": "Ubah Data Santri - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P08_ADMIN_SANTRI_EDIT.png"
+      },
+      {
+        "pageId": "P09",
+        "route": "/admin/santri/{id}/kartu-qr",
+        "role": "Admin",
+        "title": "Kartu QR Santri - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P09_ADMIN_KARTU_QR.png"
+      },
+      {
+        "pageId": "P10",
+        "route": "/admin/nilai",
+        "role": "Admin",
+        "title": "Nilai Santri - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P10_ADMIN_NILAI.png"
+      },
+      {
+        "pageId": "P11",
+        "route": "/admin/tagihan",
+        "role": "Admin",
+        "title": "Tagihan",
+        "screenshot": "project-discovery/screenshots/DISC_P11_ADMIN_TAGIHAN.png"
+      },
+      {
+        "pageId": "P12",
+        "route": "/admin/tagihan/form",
+        "role": "Admin",
+        "title": "Form Tagihan - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P12_ADMIN_TAGIHAN_FORM.png"
+      },
+      {
+        "pageId": "P13",
+        "route": "/admin/izin",
+        "role": "Admin",
+        "title": "Izin Keluar",
+        "screenshot": "project-discovery/screenshots/DISC_P13_ADMIN_IZIN.png"
+      },
+      {
+        "pageId": "P14",
+        "route": "/admin/izin/{id}",
+        "role": "Admin",
+        "title": "Detail Izin - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P14_ADMIN_IZIN_DETAIL.png"
+      },
+      {
+        "pageId": "P15",
+        "route": "/santri/{id}",
+        "role": "Shared (Admin/Satpam/Guru/Wali)",
+        "title": "Detail Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P15_SHARED_SANTRI_DETAIL.png"
+      },
+      {
+        "pageId": "P16",
+        "route": "/riwayat/santri/{id}",
+        "role": "Shared (Admin/Satpam/Wali)",
+        "title": "Riwayat Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P16_SHARED_RIWAYAT.png"
+      },
+      {
+        "pageId": "P17",
+        "route": "/notifikasi",
+        "role": "Shared (All Auth)",
+        "title": "Notifikasi",
+        "screenshot": "project-discovery/screenshots/DISC_P17_SHARED_NOTIFIKASI.png"
+      },
+      {
+        "pageId": "P18",
+        "route": "/dashboard/satpam",
+        "role": "Satpam",
+        "title": "Dashboard Satpam - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P18_SATPAM_DASHBOARD.png"
+      },
+      {
+        "pageId": "P19",
+        "route": "/satpam/scan",
+        "role": "Satpam",
+        "title": "Pindai QR Santri - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P19_SATPAM_SCAN.png"
+      },
+      {
+        "pageId": "P20",
+        "route": "/satpam/cek-santri",
+        "role": "Satpam",
+        "title": "Cek Santri - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P20_SATPAM_CEK_SANTRI.png"
+      },
+      {
+        "pageId": "P21",
+        "route": "/satpam/absensi",
+        "role": "Satpam",
+        "title": "Absensi",
+        "screenshot": "project-discovery/screenshots/DISC_P21_SATPAM_ABSENSI.png"
+      },
+      {
+        "pageId": "P22",
+        "route": "/satpam/izin",
+        "role": "Satpam",
+        "title": "Permohonan Izin - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P22_SATPAM_IZIN.png"
+      },
+      {
+        "pageId": "P23",
+        "route": "/dashboard/guru",
+        "role": "Guru",
+        "title": "Dashboard Guru - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P23_GURU_DASHBOARD.png"
+      },
+      {
+        "pageId": "P24",
+        "route": "/guru/santri",
+        "role": "Guru",
+        "title": "Data Santri (Guru)",
+        "screenshot": "project-discovery/screenshots/DISC_P24_GURU_SANTRI.png"
+      },
+      {
+        "pageId": "P25",
+        "route": "/guru/nilai",
+        "role": "Guru",
+        "title": "Nilai (Guru)",
+        "screenshot": "project-discovery/screenshots/DISC_P25_GURU_NILAI.png"
+      },
+      {
+        "pageId": "P26",
+        "route": "/guru/nilai/form",
+        "role": "Guru",
+        "title": "Form Nilai (Guru)",
+        "screenshot": "project-discovery/screenshots/DISC_P26_GURU_NILAI_FORM.png"
+      },
+      {
+        "pageId": "P27",
+        "route": "/dashboard/wali",
+        "role": "Wali",
+        "title": "Dashboard Wali Santri - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P27_WALI_DASHBOARD.png"
+      },
+      {
+        "pageId": "P28",
+        "route": "/wali/anak",
+        "role": "Wali",
+        "title": "Data Anak",
+        "screenshot": "project-discovery/screenshots/DISC_P28_WALI_ANAK.png"
+      },
+      {
+        "pageId": "P29",
+        "route": "/wali/izin",
+        "role": "Wali",
+        "title": "Izin Keluar (Wali)",
+        "screenshot": "project-discovery/screenshots/DISC_P29_WALI_IZIN.png"
+      },
+      {
+        "pageId": "P30",
+        "route": "/wali/izin/create",
+        "role": "Wali",
+        "title": "Ajukan Izin",
+        "screenshot": "project-discovery/screenshots/DISC_P30_WALI_IZIN_CREATE.png"
+      },
+      {
+        "pageId": "P31",
+        "route": "/wali/tagihan",
+        "role": "Wali",
+        "title": "Tagihan Anak - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P32_WALI_TAGIHAN.png"
+      },
+      {
+        "pageId": "P32",
+        "route": "/wali/nilai",
+        "role": "Wali",
+        "title": "Nilai Anak - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P33_WALI_NILAI.png"
+      },
+      {
+        "pageId": "P33",
+        "route": "/wali/izin/{id}",
+        "role": "Wali",
+        "title": "Detail Izin - Pantau Santri",
+        "screenshot": "project-discovery/screenshots/DISC_P34_WALI_IZIN_DETAIL_DISETUJUI.png"
+      }
+    ],
+    "summary": {
+      "total": 40,
+      "executed": 31,
+      "passed": 28,
+      "failed": 3,
+      "blocked": 0,
+      "notTested": 9,
+      "passRate": 90.32
+    },
+    "bugsCount": 5
+  },
+  "generated_at": "2026-12-07T12:56:37.340571"
+}

@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> diajukan: Wali mengajukan izin (POST /api/transactions)
+    diajukan --> dibatalkan: Wali membatalkan (PATCH /cancel)
+    diajukan --> ditolak: Salah satu saksi menolak (POST /reject)
+    diajukan --> diajukan: 1 saksi setuju, menunggu saksi lain
+    diajukan --> disetujui: Saksi Pengurus DAN Satpam setuju (POST /approve)
+    disetujui --> berlangsung: Satpam scan QR keluar (POST /attendances/scan)
+    berlangsung --> selesai: Satpam scan QR masuk sebelum/tepat return_date
+    berlangsung --> terlambat: Scheduler 01.00 mendeteksi return_date terlewati
+    terlambat --> selesai: Satpam scan QR masuk (late_minutes dihitung)
+    ditolak --> [*]
+    dibatalkan --> [*]
+    selesai --> [*]
