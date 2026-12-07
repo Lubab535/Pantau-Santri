@@ -127,3 +127,5 @@ Semua tabel memiliki `created_at` dan `updated_at`. Riwayat transaksi, absensi, 
 ## 7. Seeder Awal
 
 Seeder membuat kategori awal untuk status keberadaan, tunggakan, performa belajar, serta satu akun Admin aktif. Email awal diatur melalui `ADMIN_INITIAL_EMAIL`, sedangkan password wajib diisi melalui `ADMIN_INITIAL_PASSWORD` sebelum menjalankan seeder.
+
+Pada environment `local` atau `testing`, `DatabaseSeeder` juga membuat data demo yang dapat di-seed ulang: 3 akun Pengurus tambahan (total 4 termasuk Admin awal), 12 Wali, 2 Satpam, 5 Guru, 20 santri, 8 izin dengan status yang bervariasi, dan 60 nilai. Akun demo aktif dan menggunakan password `password`; seeder demo menolak dijalankan di environment lain. Jangan gunakan akun demo di produksi.
